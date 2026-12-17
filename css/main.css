@@ -1,0 +1,2539 @@
+/* ==========================================================================
+   GS TRADING & ENGINEERING — LUXURY CORPORATE STYLESHEET
+   60fps GPU-accelerated animations, full-page snap architecture, responsive
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--surface-dark);
+  color: var(--text-on-dark-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Mobile / non-deck natural scrolling; desktop >= 1024px uses Bluemarq curtain deck mode via html.fp-deck-mode */
+html.fp-deck-mode,
+body.fp-deck-mode {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  background-color: var(--surface-dark);
+  color: var(--text-on-dark-primary);
+  overflow-x: clip;
+}
+
+body.menu-open,
+body.modal-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-gold);
+  color: var(--surface-dark);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  transition: transform var(--duration-fast) var(--ease-luxury);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   LAYOUT CONTAINERS & SECTION ARCHITECTURE
+   ========================================================================== */
+
+.container-luxury {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad-x);
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.page-section {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--header-height) + clamp(1.75rem, 3.2vh, 3rem));
+  padding-bottom: var(--section-pad-y);
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   DESKTOP FULL-PAGE CURTAIN STACKING DECK MODE (Exact Bluemarq 1-Flick Overlap)
+   - Current/leaving section remains stationary underneath (z-index: 6)
+   - Incoming section slides UP (scrolling down) or DOWN (scrolling up) OVER it (z-index: 8)
+   - margin-block: auto safely centers short sections while allowing tall laptop sections
+     to scroll from top without ever clipping top content.
+   ========================================================================== */
+html.fp-deck-mode #main-content {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+html.fp-deck-mode .page-section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding-top: calc(var(--header-height) + clamp(1.25rem, 2.5vh, 2.25rem));
+  padding-bottom: clamp(2rem, 4vh, 3.5rem);
+  overflow-y: auto;
+  overflow-x: clip;
+  overscroll-behavior: contain;
+  justify-content: flex-start;
+  z-index: 1;
+  transform: translate3d(0, 100%, 0);
+  transition: none;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+html.fp-deck-mode .page-section:not(.section-hero):not(.section-about):not(.section-footer) > .container-luxury {
+  margin-block: auto;
+}
+
+html.fp-deck-mode .page-section.section-hero,
+html.fp-deck-mode .page-section.section-about,
+html.fp-deck-mode .page-section.section-footer {
+  justify-content: space-between;
+}
+
+html.fp-deck-mode .page-section.section-hero {
+  justify-content: flex-end;
+  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-bottom: clamp(2.6rem, 5vh, 3.25rem);
+}
+
+html.fp-deck-mode .page-section.section-about {
+  padding-top: calc(var(--header-height) + clamp(1.1rem, 2.2vh, 2rem));
+  padding-bottom: clamp(1.75rem, 3.5vh, 2.75rem);
+}
+
+html.fp-deck-mode .page-section.section-footer {
+  padding-top: calc(var(--header-height) + clamp(1.25rem, 3vh, 2.5rem));
+  padding-bottom: 1.75rem;
+}
+
+/* Instant prep positions before transition (0s) */
+html.fp-deck-mode .page-section.is-prep-down {
+  z-index: 8;
+  transform: translate3d(0, 100%, 0);
+  transition: none;
+  visibility: visible;
+}
+
+html.fp-deck-mode .page-section.is-prep-up {
+  z-index: 8;
+  transform: translate3d(0, -100%, 0);
+  transition: none;
+  visibility: visible;
+}
+
+/* Leaving section stays pinned stationary underneath at y=0 (z-index: 6) */
+html.fp-deck-mode .page-section.is-underneath {
+  z-index: 6;
+  transform: translate3d(0, 0, 0);
+  transition: none;
+  visibility: visible;
+  pointer-events: none;
+}
+
+/* Active curtain resting or gliding cleanly over the leaving section (z-index: 8) */
+html.fp-deck-mode .page-section.is-active {
+  z-index: 8;
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+html.fp-deck-mode .page-section.is-entering {
+  transition: transform 950ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  box-shadow: 0 0 64px rgba(0, 0, 0, 0.48);
+}
+
+/* Compact desktop deck rhythm (4px grid) so #gia-tri and #dich-vu fit 100% inside 1440x900 with 0 internal scroll */
+html.fp-deck-mode #gia-tri .glass-stack {
+  gap: 1rem;
+}
+
+html.fp-deck-mode #gia-tri .glass-card {
+  padding: clamp(1.25rem, 1.5vw, 1.5rem) clamp(1.5rem, 2vw, 2rem);
+}
+
+html.fp-deck-mode #gia-tri .glass-card__header {
+  margin-bottom: 0.75rem;
+}
+
+html.fp-deck-mode #gia-tri .value-row {
+  padding-block: 0.625rem;
+}
+
+html.fp-deck-mode #gia-tri .legal-grid {
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+html.fp-deck-mode #gia-tri .legal-item {
+  padding: 0.75rem 1rem;
+}
+
+html.fp-deck-mode #dich-vu .section-header-row {
+  margin-bottom: clamp(1.25rem, 2.2vh, 2rem);
+}
+
+html.fp-deck-mode #dich-vu .services-grid {
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+html.fp-deck-mode #dich-vu .service-card {
+  padding: clamp(1.25rem, 1.5vw, 1.5rem);
+  gap: 0.5rem;
+}
+
+html.fp-deck-mode #dich-vu .consult-strip {
+  padding: clamp(1rem, 1.5vw, 1.5rem) clamp(1.5rem, 2vw, 2rem);
+}
+
+.surface-dark {
+  background-color: var(--surface-dark);
+  color: var(--text-on-dark-primary);
+}
+
+.surface-light {
+  background-color: var(--surface-light);
+  color: var(--text-on-light-primary);
+}
+
+/* ==========================================================================
+   SIGNATURE AMBIENT DARK-SECTION BACKGROUND (Bluemarq Architecture)
+   ========================================================================== */
+
+.ambient-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-bg-fx);
+}
+
+/* Quiet Champagne Gold architectural tint */
+.ambient-orb {
+  position: absolute;
+  width: clamp(360px, 44vw, 820px);
+  height: clamp(360px, 44vw, 820px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 164, 93, 0.16) 0%,
+    rgba(200, 164, 93, 0.05) 42%,
+    rgba(11, 22, 42, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.ambient-orb--top-right {
+  top: -22%;
+  right: -14%;
+}
+
+.ambient-orb--top-left {
+  top: -24%;
+  left: -16%;
+}
+
+/* Static architectural curve watermark */
+.ambient-curves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.12;
+}
+
+/* Fine top hairline divider between consecutive dark bands */
+.section-divider-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--container-pad-x);
+  right: var(--container-pad-x);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 164, 93, 0.42) 50%,
+    transparent 100%
+  );
+  z-index: var(--z-content);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY SYSTEM (Two-Tier Weight Contrast + Eyebrow Dash)
+   ========================================================================== */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 1.15rem;
+}
+
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: clamp(2.1rem, 3.2vw, 3.5rem);
+  height: 1px;
+  background-color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.eyebrow--center {
+  justify-content: center;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1.24;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading__light {
+  display: block;
+  font-size: var(--fs-heading-light);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+.section-heading__bold {
+  display: block;
+  font-size: var(--fs-heading-bold);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 0.12em;
+}
+
+.surface-dark .section-heading__light {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.surface-dark .section-heading__bold {
+  color: var(--accent-gold);
+}
+
+.surface-light .section-heading__light {
+  color: var(--text-on-light-primary);
+}
+
+.surface-light .section-heading__bold {
+  color: var(--surface-dark);
+}
+
+.section-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.72;
+  max-width: 62ch;
+}
+
+.surface-dark .section-lead {
+  color: var(--text-on-dark-secondary);
+}
+
+.surface-light .section-lead {
+  color: var(--text-on-light-secondary);
+}
+
+/* ==========================================================================
+   PILL GHOST BUTTONS (Bluemarq Luxury Signature CTA)
+   ========================================================================== */
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  border-radius: var(--radius-pill);
+  padding: 0.82rem 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 0.82vw, 0.86rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    border-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
+}
+
+.btn-pill svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--duration-fast) var(--ease-luxury);
+}
+
+.btn-pill:hover svg {
+  transform: translateX(4px);
+}
+
+/* Dark surface ghost CTA */
+.btn-pill--dark {
+  border: 1px solid var(--border-dark-strong);
+  color: var(--accent-gold-soft);
+}
+
+.btn-pill--dark:hover {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--surface-dark);
+  transform: translateY(-2px);
+}
+
+/* Subtle dark secondary button */
+.btn-pill--dark-subtle {
+  border: 1px solid var(--border-dark);
+  color: var(--text-on-dark-primary);
+}
+
+.btn-pill--dark-subtle:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-hover);
+  background-color: rgba(200, 164, 93, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Light surface ghost CTA */
+.btn-pill--light {
+  border: 1px solid var(--border-light-strong);
+  color: var(--surface-dark);
+}
+
+.btn-pill--light:hover {
+  background-color: var(--surface-dark);
+  border-color: var(--surface-dark);
+  color: var(--accent-gold-hover);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   BRAND LOGO LOCKUP (GS-LOGO.avif — Genuine SVG Luminance-to-Alpha Filter)
+   GS-LOGO.avif is 626x470 black monogram on solid white without alpha channel.
+   SVG feColorMatrix filters (#gs-logo-gold / #gs-logo-navy) convert white pixels
+   directly into true Alpha=0 transparency across ALL stacking contexts & blur layers.
+   ========================================================================== */
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  user-select: none;
+}
+
+.brand-logo-frame {
+  position: relative;
+  width: 62px;
+  height: 32px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: scale(2.15);
+  transition: filter var(--duration-fast) var(--ease-luxury);
+}
+
+/* Genuine transparent Champagne Gold monogram on dark surfaces */
+.brand-logo-img--gold {
+  filter: url(#gs-logo-gold);
+}
+
+/* Genuine transparent Deep Midnight Navy monogram on light ivory surfaces */
+.brand-logo-img--dark {
+  filter: url(#gs-logo-navy);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 24px;
+  background-color: rgba(200, 164, 93, 0.55);
+  transition: background-color var(--duration-fast) var(--ease-luxury);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-text__primary {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-primary);
+  transition: color var(--duration-fast) var(--ease-luxury);
+}
+
+.brand-text__sub {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-top: 2px;
+}
+
+/* Larger logo frame for Menu Overlay & Footer */
+.brand-logo-frame--xl {
+  width: clamp(118px, 11vw, 158px);
+  height: clamp(58px, 5.4vw, 76px);
+}
+
+/* ==========================================================================
+   PAGE-LOAD INTRO PRELOADER (Bluemarq .mask + .mask.up Zoom/Blur Reveal)
+   ========================================================================== */
+
+.intro-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--surface-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    transform 1000ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 1000ms cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 1000ms;
+  will-change: transform, opacity;
+}
+
+.intro-mask__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro-mask__curves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+}
+
+.intro-mask__emblem {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  transition:
+    opacity 850ms var(--ease-luxury),
+    filter 850ms var(--ease-luxury),
+    transform 850ms var(--ease-luxury);
+}
+
+.intro-mask__frame {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(230px, 23vw, 310px);
+  height: auto;
+  pointer-events: none;
+}
+
+.intro-mask__stroke {
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+  animation: introStrokeDraw 1.25s var(--ease-luxury) 0.1s forwards;
+}
+
+.intro-mask__dash {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: introDashDraw 0.9s var(--ease-out-expo) 0.35s forwards;
+}
+
+.intro-mask__logo-wrap {
+  width: clamp(148px, 16vw, 210px);
+  height: clamp(74px, 8vw, 105px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.92);
+  animation: introLogoReveal 0.85s var(--ease-out-expo) 0.25s forwards;
+}
+
+.intro-mask__logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: scale(2.15);
+}
+
+.intro-mask__caption {
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent-gold-soft);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introCaptionIn 0.75s var(--ease-out-expo) 0.45s forwards;
+}
+
+.intro-mask.is-leaving {
+  transform: scale(2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-mask.is-leaving .intro-mask__emblem {
+  opacity: 0;
+  filter: blur(15px);
+  transform: scale(1.08);
+}
+
+.intro-mask.is-done {
+  display: none;
+}
+
+@keyframes introStrokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes introDashDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes introLogoReveal {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes introCaptionIn {
+  to { opacity: 0.92; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   FIXED MINIMALIST HEADER (Bluemarq Adaptive Contrast + Asymmetric 3-Bar Menu)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--duration-med) var(--ease-luxury),
+    border-color var(--duration-med) var(--ease-luxury),
+    transform var(--duration-med) var(--ease-luxury),
+    backdrop-filter var(--duration-med) var(--ease-luxury);
+}
+
+.site-header.is-scrolled-dark {
+  background-color: rgba(11, 22, 42, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-header.is-light-mode {
+  background-color: rgba(246, 243, 236, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(200, 164, 93, 0.28);
+}
+
+.site-header.is-light-mode .brand-logo-img--gold {
+  filter: url(#gs-logo-navy);
+}
+
+.site-header.is-light-mode .brand-text__primary {
+  color: var(--surface-dark);
+}
+
+.site-header.is-light-mode .menu-trigger {
+  color: var(--surface-dark);
+}
+
+.site-header.is-light-mode .menu-trigger__bar {
+  background-color: var(--surface-dark);
+}
+
+.site-header.is-light-mode .menu-trigger:hover {
+  color: var(--accent-gold);
+}
+
+.site-header.is-light-mode .menu-trigger:hover .menu-trigger__bar {
+  background-color: var(--accent-gold);
+}
+
+/* Keep transparent & crisp gold/white whenever full-screen menu overlay is open */
+body.menu-open .site-header {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+  transform: translateY(0) !important;
+}
+
+body.menu-open .site-header .brand-logo-img--gold {
+  filter: url(#gs-logo-gold) !important;
+}
+
+body.menu-open .site-header .brand-text__primary {
+  color: #FFFFFF !important;
+}
+
+body.menu-open .site-header .menu-trigger {
+  color: #FFFFFF !important;
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-hotline {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold-soft);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 164, 93, 0.32);
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury),
+    border-color var(--duration-fast) var(--ease-luxury);
+}
+
+.site-header.is-light-mode .header-hotline {
+  color: var(--surface-dark);
+  border-color: rgba(17, 28, 51, 0.25);
+}
+
+body.menu-open .header-hotline {
+  color: var(--accent-gold-soft) !important;
+  border-color: rgba(200, 164, 93, 0.35) !important;
+}
+
+.header-hotline:hover {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--surface-dark) !important;
+}
+
+@media (min-width: 768px) {
+  .header-hotline {
+    display: inline-flex;
+  }
+}
+
+/* Minimalist Bluemarq MENU Toggle */
+.menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.45rem 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold-soft);
+  transition: color var(--duration-fast) var(--ease-luxury);
+}
+
+.menu-trigger:hover {
+  color: #FFFFFF;
+}
+
+.menu-trigger__bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 32px;
+  height: 17px;
+  transition: transform var(--duration-med) var(--ease-luxury);
+}
+
+.menu-trigger__bar {
+  display: block;
+  height: 1.75px;
+  border-radius: 2px;
+  background-color: var(--accent-gold);
+  transition:
+    width var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-med) var(--ease-luxury),
+    opacity var(--duration-fast) var(--ease-luxury),
+    background-color var(--duration-fast) var(--ease-luxury);
+}
+
+/* Asymmetric Bluemarq widths: 100%, 60%, 88% */
+.menu-trigger__bar:nth-child(1) { width: 100%; }
+.menu-trigger__bar:nth-child(2) { width: 60%; }
+.menu-trigger__bar:nth-child(3) { width: 88%; }
+
+.menu-trigger:hover .menu-trigger__bar {
+  width: 100%;
+  background-color: #FFFFFF;
+}
+
+/* Morph to crisp gold X when open */
+body.menu-open .menu-trigger__bars {
+  transform: rotate(180deg);
+}
+
+body.menu-open .menu-trigger__bar {
+  width: 100% !important;
+  background-color: var(--accent-gold) !important;
+}
+
+body.menu-open .menu-trigger__bar:nth-child(1) {
+  transform: translateY(7.6px) rotate(45deg);
+}
+
+body.menu-open .menu-trigger__bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+body.menu-open .menu-trigger__bar:nth-child(3) {
+  transform: translateY(-7.6px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   FULL-SCREEN LUXURY MENU OVERLAY (Bluemarq Slide-In Split)
+   ========================================================================== */
+
+.overlay-menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay-menu);
+  background-color: var(--surface-dark);
+  display: flex;
+  align-items: flex-start;
+  transform: translate3d(100%, 0, 0);
+  visibility: hidden;
+  transition:
+    transform 0.58s cubic-bezier(0.77, 0, 0.175, 1),
+    visibility 0.58s;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .overlay-menu {
+    align-items: center;
+  }
+}
+
+body.menu-open .overlay-menu {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+}
+
+.overlay-menu__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 1023px) {
+  .overlay-menu__brand .brand-logo-frame--xl {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .overlay-menu__grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 4rem;
+    padding-top: var(--header-height);
+    padding-bottom: 2rem;
+  }
+}
+
+.overlay-menu__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-right: 1rem;
+}
+
+.overlay-menu__tagline {
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  color: var(--text-on-dark-secondary);
+  max-width: 38ch;
+  line-height: 1.7;
+}
+
+.overlay-menu__contact {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-dark);
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-muted);
+}
+
+.overlay-menu__contact strong {
+  color: var(--accent-gold);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.overlay-menu__contact a {
+  color: #FFFFFF;
+  transition: color var(--duration-fast) var(--ease-luxury);
+}
+
+.overlay-menu__contact a:hover {
+  color: var(--accent-gold);
+}
+
+.overlay-menu__nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 1.8vh, 1.65rem);
+}
+
+.overlay-menu__item {
+  opacity: 0;
+  transform: translate3d(28px, 0, 0);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo);
+}
+
+body.menu-open .overlay-menu__item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+body.menu-open .overlay-menu__item:nth-child(1) { transition-delay: 0.14s; }
+body.menu-open .overlay-menu__item:nth-child(2) { transition-delay: 0.2s; }
+body.menu-open .overlay-menu__item:nth-child(3) { transition-delay: 0.26s; }
+body.menu-open .overlay-menu__item:nth-child(4) { transition-delay: 0.32s; }
+body.menu-open .overlay-menu__item:nth-child(5) { transition-delay: 0.38s; }
+body.menu-open .overlay-menu__item:nth-child(6) { transition-delay: 0.44s; }
+
+.overlay-menu__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.15rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-overlay-link);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #A8B3C5;
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
+}
+
+.overlay-menu__num {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(200, 164, 93, 0.55);
+  transition: color var(--duration-fast) var(--ease-luxury);
+}
+
+.overlay-menu__link:hover,
+.overlay-menu__link.is-active {
+  color: var(--accent-gold);
+  transform: translateX(10px);
+}
+
+.overlay-menu__link:hover .overlay-menu__num,
+.overlay-menu__link.is-active .overlay-menu__num {
+  color: var(--accent-gold-hover);
+}
+
+/* ==========================================================================
+   BOTTOM-RIGHT CIRCULAR SCROLL CUE
+   ========================================================================== */
+
+body.menu-open .scroll-orb-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Bottom-right Bluemarq Circular Scroll Cue / Back-to-Top (Desktop >= 1024px) */
+.scroll-orb-btn {
+  position: fixed;
+  right: clamp(0.9rem, 1.9vw, 1.85rem);
+  bottom: 1.5rem;
+  z-index: var(--z-scroll-cue);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background-color: rgba(11, 22, 42, 0.42);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--duration-med) var(--ease-luxury),
+    border-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury),
+    background-color var(--duration-fast) var(--ease-luxury),
+    opacity var(--duration-fast) var(--ease-luxury);
+}
+
+@media (min-width: 1024px) {
+  .scroll-orb-btn {
+    display: flex;
+  }
+}
+
+.scroll-orb-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+body.is-light-section .scroll-orb-btn {
+  border-color: rgba(17, 28, 51, 0.4);
+  background-color: rgba(246, 243, 236, 0.72);
+  color: var(--surface-dark);
+}
+
+.scroll-orb-btn.is-at-bottom {
+  transform: rotate(180deg);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.scroll-orb-btn.is-at-bottom:hover {
+  transform: rotate(180deg) translateY(2px);
+  background-color: var(--accent-gold);
+  color: var(--surface-dark);
+}
+
+/* ==========================================================================
+   SECTION 1 — HERO VIDEO & ROTATING SLOGANS (DARK)
+   ========================================================================== */
+
+.section-hero {
+  min-height: 100dvh;
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: clamp(3rem, 6vh, 4.5rem);
+  justify-content: flex-end;
+  background-color: var(--surface-dark);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Luxury animated architectural fallback canvas — displays gracefully while video loads or if MP4 needs replacing */
+.hero-fallback-stage {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 34%, rgba(28, 54, 98, 0.85) 0%, rgba(11, 22, 42, 0.96) 58%, #070F1E 100%);
+  overflow: hidden;
+  transition: opacity 0.9s var(--ease-luxury);
+}
+
+.hero-fallback-stage.is-video-ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-cinematic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-fallback-glow {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: min(82vw, 960px);
+  height: min(82vw, 960px);
+  transform: translate(-50%, -22%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 164, 93, 0.24) 0%,
+    rgba(200, 164, 93, 0.08) 36%,
+    rgba(11, 22, 42, 0) 68%
+  );
+  animation: heroBreath 9s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.hero-fallback-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+}
+
+.hero-signal-ring {
+  transform-origin: 960px 440px;
+  animation: ringFloat 16s ease-in-out infinite alternate;
+}
+
+.hero-signal-ring--alt {
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes heroBreath {
+  0% { transform: translate(-50%, -22%) scale(0.96); opacity: 0.78; }
+  100% { transform: translate(-50%, -18%) scale(1.06); opacity: 1; }
+}
+
+@keyframes ringFloat {
+  0% { transform: scale(0.97) rotate(-1.5deg); opacity: 0.5; }
+  100% { transform: scale(1.04) rotate(1.8deg); opacity: 0.9; }
+}
+
+/* Native HTML5 Hero Intro Video */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.85s var(--ease-luxury);
+}
+
+.hero-video.is-ready {
+  opacity: 1;
+}
+
+/* Dark WCAG AA gradient overlay ensuring crisp typography legibility */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 22, 42, 0.58) 0%,
+      rgba(11, 22, 42, 0.26) 44%,
+      rgba(11, 22, 42, 0.74) 80%,
+      rgba(11, 22, 42, 0.95) 100%
+    );
+  z-index: 1;
+}
+
+.hero-video.is-ready ~ .hero-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 22, 42, 0.22) 0%,
+      rgba(11, 22, 42, 0) 28%,
+      rgba(11, 22, 42, 0) 68%,
+      rgba(11, 22, 42, 0.58) 100%
+    );
+}
+
+.hero-video.is-ready ~ .hero-scrim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #0B162A;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Subtle architectural emblem backdrop inside Hero center-top */
+.hero-center-monogram {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  text-align: center;
+  opacity: 0.14;
+  transition: opacity 0.8s var(--ease-luxury);
+}
+
+.hero-video.is-ready ~ .hero-center-monogram {
+  opacity: 0;
+}
+
+.hero-center-monogram__word {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 19vw, 19rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(200, 164, 93, 0.75);
+}
+
+.hero-content {
+  position: relative;
+  z-index: var(--z-content);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+
+.hero-rotator {
+  position: relative;
+  width: 100%;
+  min-height: clamp(7.4rem, 11.8vw, 11.2rem);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(1rem, 2.2vh, 1.8rem);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.hero-slide.is-exiting {
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.hero-title__thin {
+  display: block;
+  font-size: clamp(1.25rem, 2.2vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1.36;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 16px rgba(5, 11, 22, 0.72);
+  margin-bottom: 0.55rem;
+}
+
+.hero-title__bold {
+  display: block;
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+  padding-top: 0.06em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(5, 11, 22, 0.55);
+}
+
+.hero-title__bold span {
+  color: var(--accent-gold);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Exact Bluemarq #bluemarq Hero Pill CTA */
+.btn-pill--hero-bluemarq {
+  border: 1px solid rgba(245, 241, 232, 0.5);
+  color: var(--accent-gold);
+  background: transparent;
+  padding: 0.72rem 2.15rem;
+}
+
+.btn-pill--hero-bluemarq:hover {
+  background: linear-gradient(90deg, #C8A45D 0%, rgba(255, 233, 192, 0.88) 50%, #C8A45D 100%);
+  border-color: #F5F1E8;
+  color: var(--surface-dark);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SECTION 2 — GIỚI THIỆU, WATERMARK & 3 TRỤ CỘT GIÁ TRỊ (LIGHT #F6F3EC)
+   Modeled directly on Bluemarq Section 2 (#gioi-thieu)
+   ========================================================================== */
+
+.section-about {
+  justify-content: space-between;
+  padding-top: calc(var(--header-height) + clamp(2.5rem, 4.5vh, 4rem));
+  padding-bottom: clamp(3rem, 5vh, 4.5rem);
+  background-color: var(--surface-light);
+}
+
+.about-top {
+  text-align: center;
+  max-width: 48rem;
+  margin-inline: auto;
+  position: relative;
+  z-index: 6;
+}
+
+.about-copy {
+  display: grid;
+  gap: 0.9rem;
+  font-size: var(--fs-body);
+  color: var(--text-on-light-secondary);
+  line-height: 1.75;
+  margin-bottom: 1.85rem;
+}
+
+.about-copy__lead {
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  color: var(--text-on-light-primary);
+}
+
+/* Panoramic Showcase with Giant Gold-Stroked Watermark Typography behind Skyline */
+.about-panorama-stage {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(0.75rem, 2vh, 1.5rem);
+  margin-bottom: clamp(-3rem, -3.8vw, -1.6rem);
+  height: clamp(220px, 26vw, 370px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.about-watermark {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 1;
+  user-select: none;
+}
+
+.about-watermark__main {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(4.8rem, 13.8vw, 13.5rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 0.88;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(200, 164, 93, 0.5);
+}
+
+.about-watermark__sub {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 2.1vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 0.9px rgba(200, 164, 93, 0.45);
+  margin-top: 0.35rem;
+}
+
+.about-panorama-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 18%, #000000 34%, #000000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 18%, #000000 34%, #000000 100%);
+}
+
+/* 3 Frosted Ivory Glass Pillar Cards — Bluemarq Hover Inversion to Deep Navy */
+.pillars-grid {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 900px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+  }
+}
+
+.pillar-card {
+  background-color: var(--surface-ivory-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: clamp(1.6rem, 2.2vw, 2.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-card-light);
+  transition:
+    transform var(--duration-med) var(--ease-luxury),
+    background-color var(--duration-med) var(--ease-luxury),
+    border-color var(--duration-med) var(--ease-luxury),
+    box-shadow var(--duration-med) var(--ease-luxury);
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--surface-dark);
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-hover-lift);
+}
+
+.pillar-card__tag {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  margin-bottom: 0.5rem;
+}
+
+.pillar-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.45vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--surface-dark);
+  margin-bottom: 0.85rem;
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.pillar-card:hover .pillar-card__title {
+  color: var(--accent-gold);
+}
+
+.pillar-card__text {
+  font-size: var(--fs-body);
+  color: var(--text-on-light-secondary);
+  line-height: 1.7;
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.pillar-card:hover .pillar-card__text {
+  color: var(--text-on-dark-secondary);
+}
+
+/* ==========================================================================
+   SECTION 3 — LĨNH VỰC HOẠT ĐỘNG & SẢN PHẨM 01–04 (DARK #0B162A)
+   Modeled directly on Bluemarq Section 3 (#linh-vuc-hoat-dong)
+   ========================================================================== */
+
+.section-header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: clamp(2.2rem, 3.6vh, 3.25rem);
+}
+
+@media (min-width: 1024px) {
+  .section-header-row--split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  margin-bottom: 2.4rem;
+}
+
+@media (min-width: 680px) {
+  .solutions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1180px) {
+  .solutions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+.solution-card {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(17, 33, 61, 0.92) 0%,
+    rgba(11, 22, 42, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-card-lg);
+  padding: clamp(1.5rem, 1.9vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  overflow: hidden;
+  transition:
+    transform var(--duration-med) var(--ease-luxury),
+    background-color var(--duration-med) var(--ease-luxury),
+    border-color var(--duration-med) var(--ease-luxury),
+    box-shadow var(--duration-med) var(--ease-luxury);
+}
+
+/* Bluemarq Signature Hover: Restrained lift + Light Inversion to Warm White #FFFDFC */
+.solution-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface-warm-white);
+  background-color: var(--surface-warm-white);
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-hover-lift);
+}
+
+.solution-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.65rem;
+  position: relative;
+  z-index: 1;
+}
+
+.solution-card__num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  color: var(--text-on-dark-muted);
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.solution-card:hover .solution-card__num {
+  color: var(--text-on-light-muted);
+}
+
+.solution-card__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 164, 93, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  background-color: rgba(200, 164, 93, 0.06);
+  transition:
+    background-color var(--duration-med) var(--ease-luxury),
+    border-color var(--duration-med) var(--ease-luxury),
+    color var(--duration-med) var(--ease-luxury);
+}
+
+.solution-card:hover .solution-card__icon {
+  background: #0B162A;
+  background-color: #0B162A;
+  border-color: #0B162A;
+  color: #EAD29F;
+}
+
+.solution-card__category {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.solution-card:hover .solution-card__category {
+  color: var(--accent-gold);
+}
+
+.solution-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  font-weight: 600;
+  line-height: 1.32;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.solution-card:hover .solution-card__title {
+  color: var(--surface-dark);
+}
+
+.solution-card__desc {
+  font-size: var(--fs-body);
+  color: var(--text-on-dark-secondary);
+  line-height: 1.68;
+  margin-bottom: 1.6rem;
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.solution-card:hover .solution-card__desc {
+  color: var(--text-on-light-secondary);
+}
+
+.solution-card__action {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold-soft);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    border-color var(--duration-fast) var(--ease-luxury);
+}
+
+.solution-card:hover .solution-card__action {
+  color: var(--surface-dark);
+  border-top-color: rgba(17, 28, 51, 0.14);
+}
+
+.solution-card__action svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--duration-fast) var(--ease-luxury);
+}
+
+.solution-card:hover .solution-card__action svg {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================================================
+   SECTION 4 — NĂNG LỰC & 5 GIÁ TRỊ CỐT LÕI (DARK #0B162A — 2-COL GLASS CARDS)
+   Modeled directly on Bluemarq Section 4 (#quan-he-nha-dau-tu)
+   ========================================================================== */
+
+.split-luxury {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .split-luxury {
+    grid-template-columns: 0.88fr 1.12fr;
+  }
+}
+
+/* 4 Count-Up Capability Metric Tiles */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.metric-box {
+  background-color: rgba(17, 33, 61, 0.64);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  padding: 1.25rem 1.35rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
+}
+
+.metric-box:hover {
+  border-color: var(--border-gold-glow);
+  transform: translateY(-3px);
+}
+
+.metric-box__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-stat);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: var(--accent-gold);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.metric-box__label {
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-secondary);
+  line-height: 1.45;
+}
+
+/* Bluemarq Glass-Navy Stacked Cards */
+.glass-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.glass-card {
+  background: var(--surface-glass-navy);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-navy-slate);
+  border-radius: var(--radius-glass);
+  padding: clamp(1.5rem, 2.3vw, 2.35rem);
+  box-shadow: var(--shadow-card-dark);
+}
+
+.glass-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.glass-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.45vw, 1.55rem);
+  font-weight: 600;
+  color: var(--accent-gold);
+  letter-spacing: 0.02em;
+}
+
+.glass-card__badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 164, 93, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+/* Hairline Value Rows (Bluemarq .document-list architectural style) */
+.value-list {
+  list-style: none;
+}
+
+.value-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--border-navy-slate);
+  transition: border-color var(--duration-fast) var(--ease-luxury);
+}
+
+.value-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.value-row:hover {
+  border-bottom-color: rgba(200, 164, 93, 0.6);
+}
+
+.value-row__arrow {
+  color: var(--accent-gold);
+  margin-top: 3px;
+  transition: transform var(--duration-fast) var(--ease-luxury);
+}
+
+.value-row:hover .value-row__arrow {
+  transform: translate(3px, -3px);
+}
+
+.value-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+@media (min-width: 640px) {
+  .value-row__body {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+}
+
+.value-row__name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-luxury);
+}
+
+.value-row:hover .value-row__name {
+  color: var(--accent-gold);
+}
+
+.value-row__desc {
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-secondary);
+  line-height: 1.55;
+}
+
+@media (min-width: 640px) {
+  .value-row__desc {
+    text-align: right;
+  }
+}
+
+/* Corporate Legal Transparency Card */
+.legal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .legal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.legal-item {
+  background-color: rgba(11, 22, 42, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.legal-item__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.25rem;
+}
+
+.legal-item__val {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   SECTION 5 — DỊCH VỤ KỸ THUẬT KHÉP KÍN 01–06 (LIGHT #F6F3EC)
+   ========================================================================== */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 680px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.service-card {
+  position: relative;
+  background-color: rgba(255, 253, 252, 0.78);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: clamp(1.6rem, 2.2vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-card-light);
+  transition:
+    transform var(--duration-med) var(--ease-luxury),
+    background-color var(--duration-med) var(--ease-luxury),
+    border-color var(--duration-med) var(--ease-luxury),
+    box-shadow var(--duration-med) var(--ease-luxury);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--surface-dark);
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-hover-lift);
+}
+
+.service-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.service-card__step {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+}
+
+.service-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--surface-dark);
+  background-color: rgba(11, 22, 42, 0.06);
+  transition:
+    background-color var(--duration-med) var(--ease-luxury),
+    color var(--duration-med) var(--ease-luxury);
+}
+
+.service-card:hover .service-card__icon {
+  background-color: rgba(200, 164, 93, 0.16);
+  color: var(--accent-gold-hover);
+}
+
+.service-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.3vw, 1.35rem);
+  font-weight: 600;
+  color: var(--surface-dark);
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.service-card:hover .service-card__title {
+  color: var(--accent-gold);
+}
+
+.service-card__desc {
+  font-size: var(--fs-body);
+  color: var(--text-on-light-secondary);
+  line-height: 1.68;
+  transition: color var(--duration-med) var(--ease-luxury);
+}
+
+.service-card:hover .service-card__desc {
+  color: var(--text-on-dark-secondary);
+}
+
+/* Executive Consultation Banner on Warm Ivory */
+.consult-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem) clamp(1.6rem, 2.8vw, 2.75rem);
+  background-color: var(--surface-dark);
+  border: 1px solid rgba(200, 164, 93, 0.45);
+  border-radius: var(--radius-card-lg);
+  color: #FFFFFF;
+}
+
+@media (min-width: 960px) {
+  .consult-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.consult-strip__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 0.3rem;
+}
+
+.consult-strip__sub {
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-secondary);
+}
+
+.consult-strip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 6 — FOOTER DOANH NGHIỆP (DARK #0B162A — BLUEMARQ 3-BAND LUXURY FOOTER)
+   ========================================================================== */
+
+.section-footer {
+  justify-content: space-between;
+  background-color: var(--surface-dark-deep);
+  padding-top: calc(var(--header-height) + clamp(2rem, 5vh, 4rem));
+  padding-bottom: 2.25rem;
+}
+
+.footer-statement {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: clamp(2.5rem, 5vh, 4rem);
+  border-bottom: 1px solid var(--border-dark);
+  margin-bottom: clamp(2.5rem, 5vh, 3.75rem);
+}
+
+.footer-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.45vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  line-height: 1.25;
+}
+
+.footer-sub-tagline {
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  color: var(--text-on-dark-secondary);
+  max-width: 60ch;
+}
+
+/* 4-Column Corporate Footer Grid (Matches GS Specification Exactly) */
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+
+@media (min-width: 680px) {
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1120px) {
+  .footer-columns {
+    grid-template-columns: 1.15fr 0.85fr 1fr 1.25fr;
+    gap: 2.5rem;
+  }
+}
+
+.footer-col__heading {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 1.25rem;
+}
+
+.footer-entity {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.footer-meta {
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-secondary);
+  line-height: 1.65;
+  margin-bottom: 0.55rem;
+}
+
+.footer-meta strong {
+  color: var(--accent-gold-soft);
+  font-weight: 600;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-links a {
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
+}
+
+.footer-links a:hover {
+  color: var(--accent-gold);
+  transform: translateX(4px);
+}
+
+.footer-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-secondary);
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  line-height: 1.58;
+}
+
+.footer-contact-list svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent-gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.footer-contact-list a {
+  color: #FFFFFF;
+  transition: color var(--duration-fast) var(--ease-luxury);
+}
+
+.footer-contact-list a:hover {
+  color: var(--accent-gold);
+}
+
+/* Bottom Utility Bar */
+.footer-bottom {
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+@media (min-width: 900px) {
+  .footer-bottom {
+    flex-direction: row;
+  }
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.social-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition:
+    border-color var(--duration-fast) var(--ease-luxury),
+    background-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury),
+    transform var(--duration-fast) var(--ease-luxury);
+}
+
+.social-circle:hover {
+  border-color: var(--accent-gold);
+  background-color: var(--accent-gold);
+  color: var(--surface-dark);
+  transform: translateY(-2px);
+}
+
+.footer-copyright {
+  font-size: 0.82rem;
+  color: var(--text-on-dark-subtle);
+  text-align: center;
+}
+
+.footer-eng-name {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-subtle);
+}
+
+/* ==========================================================================
+   LUXURY SOLUTION DETAIL MODAL
+   ========================================================================== */
+
+.luxury-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast) var(--ease-luxury),
+    visibility var(--duration-fast);
+}
+
+.luxury-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.luxury-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(5, 11, 22, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.luxury-modal__dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #132544 0%, #0B162A 100%);
+  border: 1px solid rgba(200, 164, 93, 0.48);
+  border-radius: var(--radius-glass);
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55);
+  transform: translate3d(0, 22px, 0) scale(0.97);
+  transition: transform var(--duration-med) var(--ease-out-expo);
+}
+
+.luxury-modal.is-open .luxury-modal__dialog {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.luxury-modal__close {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.35rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury),
+    background-color var(--duration-fast) var(--ease-luxury);
+}
+
+.luxury-modal__close:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background-color: rgba(200, 164, 93, 0.1);
+}
+
+.luxury-modal__code {
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.65rem;
+  padding-right: 3rem;
+}
+
+.luxury-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+  padding-right: 3rem;
+}
+
+.luxury-modal__desc {
+  color: var(--text-on-dark-secondary);
+  line-height: 1.72;
+  margin-bottom: 1.5rem;
+}
+
+.luxury-modal__list-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.85rem;
+}
+
+.luxury-modal__list {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.8rem;
+}
+
+.luxury-modal__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-secondary);
+}
+
+.luxury-modal__list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.luxury-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+/* ==========================================================================
+   GPU-ONLY SCROLL REVEAL ANIMATIONS (transform & opacity)
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.75s var(--ease-out-expo),
+    transform 0.75s var(--ease-out-expo);
+  will-change: transform, opacity;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .intro-mask {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

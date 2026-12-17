@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 680" preserveAspectRatio="xMidYMax slice" fill="none">
+  <defs>
+    <!-- Luminous warm ivory daylight sky -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F3EC" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#EFE8D8" stop-opacity="0.62"/>
+      <stop offset="76%" stop-color="#E6DAC2" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F6F3EC" stop-opacity="1"/>
+    </linearGradient>
+
+    <!-- Soft warm sunrise radial bloom -->
+    <radialGradient id="sunGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#DFC07D" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#C8A45D" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F6F3EC" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Architectural deep navy glass tones -->
+    <linearGradient id="towerMain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A2E52" stop-opacity="0.86"/>
+      <stop offset="68%" stop-color="#0B162A" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F6F3EC" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <linearGradient id="towerMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27406B" stop-opacity="0.52"/>
+      <stop offset="72%" stop-color="#132544" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#F6F3EC" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <linearGradient id="towerFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7B8BA3" stop-opacity="0.24"/>
+      <stop offset="80%" stop-color="#516582" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F6F3EC" stop-opacity="1"/>
+    </linearGradient>
+
+    <linearGradient id="goldEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAD29F" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#C8A45D" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="signalArc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C8A45D" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#C8A45D" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bottomMist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F3EC" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#F6F3EC" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F6F3EC" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky wash & warm golden horizon -->
+  <rect width="1920" height="680" fill="url(#skyGrad)"/>
+  <ellipse cx="960" cy="430" rx="840" ry="270" fill="url(#sunGlow)"/>
+
+  <!-- Subtle architectural telecom connectivity arcs in upper horizon -->
+  <g stroke="url(#signalArc)" stroke-width="1" fill="none">
+    <path d="M 140 500 Q 960 110 1780 500" opacity="0.7"/>
+    <path d="M 290 525 Q 960 185 1630 525" opacity="0.55"/>
+    <path d="M 460 545 Q 960 250 1460 545" opacity="0.4" stroke-dasharray="4 8"/>
+  </g>
+
+  <!-- Far background modern cityscape silhouettes -->
+  <g fill="url(#towerFar)">
+    <rect x="60" y="420" width="90" height="260" rx="2"/>
+    <rect x="175" y="380" width="76" height="300" rx="2"/>
+    <rect x="290" y="410" width="110" height="270" rx="2"/>
+    <rect x="460" y="340" width="92" height="340" rx="2"/>
+    <rect x="605" y="370" width="84" height="310" rx="2"/>
+    <rect x="750" y="315" width="98" height="365" rx="2"/>
+    <rect x="1080" y="325" width="94" height="355" rx="2"/>
+    <rect x="1225" y="360" width="88" height="320" rx="2"/>
+    <rect x="1370" y="345" width="108" height="335" rx="2"/>
+    <rect x="1520" y="395" width="84" height="285" rx="2"/>
+    <rect x="1660" y="375" width="96" height="305" rx="2"/>
+    <rect x="1790" y="420" width="80" height="260" rx="2"/>
+  </g>
+
+  <!-- Mid-ground glass corporate & engineering towers -->
+  <g fill="url(#towerMid)">
+    <!-- Left cluster -->
+    <polygon points="110,680 110,360 198,338 198,680"/>
+    <rect x="225" y="310" width="92" height="370"/>
+    <polygon points="355,680 355,285 435,305 435,680"/>
+    <!-- Center-left -->
+    <rect x="530" y="295" width="86" height="385"/>
+    <polygon points="650,680 650,245 732,265 732,680"/>
+    <!-- Center-right -->
+    <polygon points="1178,680 1178,260 1265,238 1265,680"/>
+    <rect x="1305" y="298" width="94" height="382"/>
+    <!-- Right cluster -->
+    <polygon points="1475,680 1475,305 1560,282 1560,680"/>
+    <rect x="1600" y="325" width="90" height="355"/>
+    <polygon points="1720,680 1720,355 1815,372 1815,680"/>
+  </g>
+
+  <!-- Foreground iconic architectural skyline & telecom spire (masks lower edge of GS watermark for 3D depth) -->
+  <g>
+    <!-- Left iconic tower -->
+    <polygon points="278,680 278,340 342,316 342,680" fill="url(#towerMain)"/>
+    <line x1="341" y1="316" x2="341" y2="620" stroke="url(#goldEdge)" stroke-width="1.5"/>
+
+    <!-- Center-left flagship tower -->
+    <polygon points="690,680 690,262 778,236 778,680" fill="url(#towerMain)"/>
+    <line x1="777" y1="236" x2="777" y2="630" stroke="url(#goldEdge)" stroke-width="1.75"/>
+    <!-- Fine glass louver lines -->
+    <g stroke="#EAD29F" stroke-opacity="0.22" stroke-width="1">
+      <line x1="708" y1="278" x2="708" y2="590"/>
+      <line x1="726" y1="272" x2="726" y2="590"/>
+      <line x1="744" y1="266" x2="744" y2="590"/>
+      <line x1="762" y1="260" x2="762" y2="590"/>
+    </g>
+
+    <!-- Central modern communications & engineering landmark tower -->
+    <polygon points="914,680 936,264 984,264 1006,680" fill="url(#towerMain)"/>
+    <line x1="960" y1="192" x2="960" y2="264" stroke="#C8A45D" stroke-width="2" opacity="0.85"/>
+    <circle cx="960" cy="190" r="4" fill="#C8A45D"/>
+    <circle cx="960" cy="190" r="14" stroke="#C8A45D" stroke-width="1" opacity="0.45"/>
+    <circle cx="960" cy="190" r="28" stroke="#C8A45D" stroke-width="0.9" opacity="0.25"/>
+    <line x1="936" y1="264" x2="914" y2="620" stroke="url(#goldEdge)" stroke-width="1.4"/>
+    <line x1="984" y1="264" x2="1006" y2="620" stroke="url(#goldEdge)" stroke-width="1.4"/>
+
+    <!-- Center-right sleek angular tower -->
+    <polygon points="1138,680 1138,242 1226,268 1226,680" fill="url(#towerMain)"/>
+    <line x1="1139" y1="242" x2="1139" y2="625" stroke="url(#goldEdge)" stroke-width="1.75"/>
+    <g stroke="#EAD29F" stroke-opacity="0.2" stroke-width="1">
+      <line x1="1158" y1="262" x2="1158" y2="590"/>
+      <line x1="1178" y1="268" x2="1178" y2="590"/>
+      <line x1="1198" y1="274" x2="1198" y2="590"/>
+    </g>
+
+    <!-- Right landmark tower -->
+    <polygon points="1548,680 1548,318 1624,344 1624,680" fill="url(#towerMain)"/>
+    <line x1="1549" y1="318" x2="1549" y2="620" stroke="url(#goldEdge)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Subtle glowing network nodes along skyline -->
+  <g fill="#EAD29F">
+    <circle cx="777" cy="236" r="2.5" opacity="0.85"/>
+    <circle cx="1139" cy="242" r="2.5" opacity="0.85"/>
+    <circle cx="341" cy="316" r="2" opacity="0.7"/>
+    <circle cx="1549" cy="318" r="2" opacity="0.7"/>
+  </g>
+
+  <!-- Warm ivory atmospheric mist fading cleanly into lower cards -->
+  <rect y="430" width="1920" height="250" fill="url(#bottomMist)"/>
+</svg>

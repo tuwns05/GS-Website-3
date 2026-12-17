@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS Trading &amp; Engineering — Giải pháp công nghệ, Kết nối tương lai</title>
+  <meta
+    name="description"
+    content="CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS (GS Trading &amp; Engineering) — Cung cấp giải pháp truyền thanh số, bảng thông tin điện tử, hệ thống thông tin nguồn, hạ tầng viễn thông và CNTT đồng bộ."
+  />
+  <meta name="theme-color" content="#0B162A" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B162A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23C8A45D'%3EGS%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Preconnect & Google Fonts: Be Vietnam Pro + Montserrat (Full Vietnamese diacritics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Montserrat:wght@300;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Design Tokens & Styles -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <!-- Hidden SVG Luminance-to-Alpha Filters: converts GS-LOGO.avif white backdrop to 100% genuine alpha transparency across all stacking contexts -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="gs-logo-gold" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.784
+          0 0 0 0 0.643
+          0 0 0 0 0.365
+          -0.38 -0.38 -0.38 1.06 0
+        " />
+      </filter>
+      <filter id="gs-logo-navy" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.043
+          0 0 0 0 0.086
+          0 0 0 0 0.165
+          -0.38 -0.38 -0.38 1.06 0
+        " />
+      </filter>
+    </defs>
+  </svg>
+
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- ======================================================================
+       PAGE-LOAD INTRO PRELOADER (Bluemarq-style Gold Logo Reveal + Zoom Curtain)
+       ====================================================================== -->
+  <div id="intro-mask" class="intro-mask" aria-hidden="true">
+    <div class="intro-mask__bg">
+      <div class="ambient-orb ambient-orb--top-right"></div>
+      <svg class="intro-mask__curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path d="M-120 760 C 260 440, 620 820, 1080 340 C 1280 130, 1460 110, 1600 80" stroke="#C8A45D" stroke-width="1"/>
+        <path d="M-140 840 C 310 520, 680 860, 1140 410 C 1340 210, 1490 190, 1620 160" stroke="#C8A45D" stroke-width="0.75" opacity="0.55"/>
+      </svg>
+    </div>
+
+    <div class="intro-mask__emblem">
+      <svg class="intro-mask__frame" viewBox="0 0 280 140" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="264" height="124" rx="62" stroke="#C8A45D" stroke-width="1" stroke-opacity="0.6" class="intro-mask__stroke"/>
+        <path d="M 32 70 H 58 M 222 70 H 248" stroke="#EAD29F" stroke-width="1" stroke-opacity="0.85" class="intro-mask__dash"/>
+      </svg>
+      <div class="intro-mask__logo-wrap">
+        <img
+          src="./GS-LOGO.avif"
+          alt="GS"
+          class="intro-mask__logo brand-logo-img--gold"
+          width="626"
+          height="470"
+          decoding="async"
+        />
+      </div>
+      <p class="intro-mask__caption">GS Trading &amp; Engineering · Global Solutions</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FIXED MINIMALIST HEADER (Bluemarq Adaptive Luxury Header)
+       ====================================================================== -->
+  <header id="site-header" class="site-header" role="banner">
+    <div class="container-luxury header-inner">
+      <a href="#trang-chu" class="brand-lockup" aria-label="GS Trading &amp; Engineering — Về trang chủ">
+        <span class="brand-logo-frame">
+          <img
+            src="./GS-LOGO.avif"
+            alt="Logo Công ty TNHH Thương mại và Kỹ thuật GS"
+            class="brand-logo-img brand-logo-img--gold"
+            width="626"
+            height="470"
+            decoding="async"
+          />
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-text__primary">GS Trading &amp; Engineering</span>
+          <span class="brand-text__sub">Global Solutions</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="tel:0398716779" class="header-hotline" aria-label="Gọi Hotline 0398 716 779">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>0398 716 779</span>
+        </a>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-trigger"
+          aria-expanded="false"
+          aria-controls="overlay-menu"
+          aria-label="Mở menu điều hướng"
+        >
+          <span id="menu-toggle-label">MENU</span>
+          <span class="menu-trigger__bars" aria-hidden="true">
+            <span class="menu-trigger__bar"></span>
+            <span class="menu-trigger__bar"></span>
+            <span class="menu-trigger__bar"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       FULL-SCREEN LUXURY MENU OVERLAY (Deep Midnight Navy + Gold Ambient)
+       ====================================================================== -->
+  <nav id="overlay-menu" class="overlay-menu parallax-surface" aria-label="Điều hướng toàn trang" aria-hidden="true">
+    <div class="ambient-stage" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--top-right"></div>
+      <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path d="M-120 760 C 260 440, 620 820, 1080 340 C 1280 130, 1460 110, 1600 80" stroke="#C8A45D" stroke-width="1"/>
+        <path d="M-140 840 C 310 520, 680 860, 1140 410 C 1340 210, 1490 190, 1620 160" stroke="#C8A45D" stroke-width="0.8" opacity="0.6"/>
+        <circle cx="1180" cy="240" r="320" stroke="#C8A45D" stroke-width="0.7" opacity="0.45"/>
+      </svg>
+    </div>
+
+    <div class="container-luxury overlay-menu__grid">
+      <div class="overlay-menu__brand">
+        <div class="brand-logo-frame brand-logo-frame--xl">
+          <img
+            src="./GS-LOGO.avif"
+            alt="Logo GS"
+            class="brand-logo-img brand-logo-img--gold"
+            width="626"
+            height="470"
+            loading="lazy"
+          />
+        </div>
+        <p class="overlay-menu__tagline">
+          <strong style="color: var(--accent-gold); font-weight: 600;">GS – Global Solutions (Giải pháp toàn diện)</strong><br />
+          Kết hợp năng lực thương mại và chuyên môn kỹ thuật để cung cấp thiết bị và giải pháp công nghệ đồng bộ cho đơn vị vận hành.
+        </p>
+
+        <div class="overlay-menu__contact">
+          <div>
+            <strong>Công ty</strong>
+            <span>CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS · MST: 4202069548</span>
+          </div>
+          <div>
+            <strong>Địa chỉ</strong>
+            <span>42A Lê Thành Phương, Phường Tây Nha Trang, Tỉnh Khánh Hòa</span>
+          </div>
+          <div>
+            <strong>Hotline &amp; Zalo / WhatsApp</strong>
+            <a href="tel:0398716779">0398 716 779</a> · <a href="mailto:trungnguyen112453@gmail.com">trungnguyen112453@gmail.com</a>
+          </div>
+          <div>
+            <strong>Thời gian làm việc</strong>
+            <span>Thứ 2 – Thứ 7 · Sáng 07:30 – 11:30 | Chiều 13:30 – 17:00 (Chủ nhật nghỉ)</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="overlay-menu__nav">
+        <li class="overlay-menu__item">
+          <a href="#trang-chu" class="overlay-menu__link is-active" data-nav-section="trang-chu">
+            <span class="overlay-menu__num">01</span>
+            <span>Trang chủ</span>
+          </a>
+        </li>
+        <li class="overlay-menu__item">
+          <a href="#gioi-thieu" class="overlay-menu__link" data-nav-section="gioi-thieu">
+            <span class="overlay-menu__num">02</span>
+            <span>Giới thiệu &amp; Định vị</span>
+          </a>
+        </li>
+        <li class="overlay-menu__item">
+          <a href="#linh-vuc" class="overlay-menu__link" data-nav-section="linh-vuc">
+            <span class="overlay-menu__num">03</span>
+            <span>Lĩnh vực hoạt động</span>
+          </a>
+        </li>
+        <li class="overlay-menu__item">
+          <a href="#gia-tri" class="overlay-menu__link" data-nav-section="gia-tri">
+            <span class="overlay-menu__num">04</span>
+            <span>Năng lực &amp; Giá trị cốt lõi</span>
+          </a>
+        </li>
+        <li class="overlay-menu__item">
+          <a href="#dich-vu" class="overlay-menu__link" data-nav-section="dich-vu">
+            <span class="overlay-menu__num">05</span>
+            <span>Dịch vụ kỹ thuật</span>
+          </a>
+        </li>
+        <li class="overlay-menu__item">
+          <a href="#lien-he" class="overlay-menu__link" data-nav-section="lien-he">
+            <span class="overlay-menu__num">06</span>
+            <span>Liên hệ</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Bottom-Right Bluemarq Circular Scroll / Back-to-Top Cue -->
+  <button type="button" id="scroll-orb-btn" class="scroll-orb-btn" aria-label="Cuộn sang phân khu tiếp theo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 5v14"/>
+      <path d="m19 12-7 7-7-7"/>
+    </svg>
+  </button>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         SECTION 1 — HERO VIDEO & ROTATING SLOGANS (DARK SURFACE #0B162A)
+         ==================================================================== -->
+    <section
+      id="trang-chu"
+      class="page-section section-hero surface-dark"
+      data-theme="dark"
+      data-section-title="Trang chủ"
+      aria-label="Trang chủ GS Trading &amp; Engineering"
+    >
+      <div class="hero-media" aria-hidden="true">
+        <!-- Animated luxury midnight-navy & gold backdrop (shows while video buffers or until valid MP4 is supplied) -->
+        <div id="hero-fallback-stage" class="hero-fallback-stage">
+          <canvas id="hero-cinematic-canvas" class="hero-cinematic-canvas"></canvas>
+          <div class="hero-fallback-glow"></div>
+          <svg class="hero-fallback-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="heroLineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#C8A45D" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#C8A45D" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="hero-signal-ring">
+              <circle cx="960" cy="440" r="240" stroke="url(#heroLineGrad)" stroke-width="1"/>
+              <circle cx="960" cy="440" r="390" stroke="url(#heroLineGrad)" stroke-width="0.85" stroke-dasharray="6 10"/>
+              <circle cx="960" cy="440" r="560" stroke="url(#heroLineGrad)" stroke-width="0.7" opacity="0.6"/>
+            </g>
+            <g class="hero-signal-ring hero-signal-ring--alt">
+              <path d="M 0 740 Q 480 490 960 640 T 1920 520" stroke="url(#heroLineGrad)" stroke-width="1"/>
+              <path d="M 0 820 Q 520 560 960 700 T 1920 600" stroke="url(#heroLineGrad)" stroke-width="0.7" opacity="0.65"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Video Intro từ thư mục gốc dự án: ./GS-INTRO.mp4 -->
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="./GS-INTRO.mp4" type="video/mp4" />
+        </video>
+
+        <div class="hero-center-monogram">
+          <span class="hero-center-monogram__word">GS</span>
+        </div>
+
+        <div class="hero-scrim"></div>
+      </div>
+
+      <!-- Minimalist Bluemarq #bluemarq Hero Overlay: bottom-anchored rotating headline + single pill CTA so full-bleed video takes center stage -->
+      <div class="container-luxury hero-content">
+        <div class="hero-rotator" aria-live="polite">
+          <div class="hero-slide is-active" data-slide="0">
+            <h1 class="hero-title">
+              <span class="hero-title__thin">Giải pháp công nghệ</span>
+              <span class="hero-title__bold">Kết nối <span>tương lai</span></span>
+            </h1>
+          </div>
+          <div class="hero-slide" data-slide="1">
+            <p class="hero-title" role="heading" aria-level="1">
+              <span class="hero-title__thin">Đồng hành công nghệ</span>
+              <span class="hero-title__bold">Kiến tạo <span>giá trị</span></span>
+            </p>
+          </div>
+          <div class="hero-slide" data-slide="2">
+            <p class="hero-title" role="heading" aria-level="1">
+              <span class="hero-title__thin">Giải pháp toàn diện</span>
+              <span class="hero-title__bold">Vận hành <span>bền vững</span></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#gioi-thieu" class="btn-pill btn-pill--hero-bluemarq">
+            <span>Khám phá câu chuyện GS</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2 — GIỚI THIỆU, WATERMARK & 3 TRỤ CỘT GIÁ TRỊ (LIGHT #F6F3EC)
+         ==================================================================== -->
+    <section
+      id="gioi-thieu"
+      class="page-section section-about surface-light"
+      data-theme="light"
+      data-section-title="Giới thiệu"
+      aria-labelledby="heading-about"
+    >
+      <div class="container-luxury">
+        <div class="about-top reveal">
+          <p class="eyebrow eyebrow--center">Về chúng tôi</p>
+          <h2 id="heading-about" class="section-heading">
+            <span class="section-heading__light">Thương mại &amp; Kỹ thuật</span>
+            <span class="section-heading__bold">Hạ tầng viễn thông &amp; CNTT</span>
+          </h2>
+
+          <div class="about-copy">
+            <p class="about-copy__lead">
+              CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS hoạt động trong lĩnh vực thương mại, kỹ thuật và cung cấp giải pháp công nghệ.
+            </p>
+            <p>
+              Đặt chất lượng sản phẩm, năng lực chuyên môn và sự tận tâm làm trọng tâm, GS triển khai các phương án kỹ thuật phù hợp, hiệu quả và ổn định lâu dài cho khách hàng.
+            </p>
+            <p>
+              Chúng tôi tập trung cung cấp thiết bị, thi công hạ tầng viễn thông và công nghệ thông tin, đồng thời tư vấn, lắp đặt, bảo trì và nâng cấp hệ thống theo nhu cầu thực tế.
+            </p>
+          </div>
+
+          <a href="#gia-tri" class="btn-pill btn-pill--light">
+            <span>Xem giá trị cốt lõi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Panoramic Horizon + Monumental Outlined Watermark Typography (Bluemarq Signature) -->
+      <!-- Ghi chú thay ảnh toàn cảnh: thay file tại ./assets/images/gs-panorama.svg (khuyến nghị WebP/AVIF tỷ lệ ngang rộng) -->
+      <div class="about-panorama-stage" aria-hidden="true">
+        <div class="about-watermark">
+          <span class="about-watermark__main">GS</span>
+          <span class="about-watermark__sub">Global Solutions</span>
+        </div>
+        <img
+          src="./assets/images/gs-panorama.svg"
+          alt=""
+          class="about-panorama-img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <!-- 3 Frosted Ivory Glass Pillar Cards (Hover inverts smoothly to Deep Midnight Navy) -->
+      <div class="container-luxury">
+        <div class="pillars-grid">
+          <article class="pillar-card reveal reveal-delay-1">
+            <span class="pillar-card__tag">01</span>
+            <h3 class="pillar-card__title">Tầm nhìn</h3>
+            <p class="pillar-card__text">
+              Trở thành doanh nghiệp uy tín trong lĩnh vực thương mại và kỹ thuật, không ngừng phát triển năng lực công nghệ và mở rộng giải pháp phục vụ khách hàng.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal reveal-delay-2">
+            <span class="pillar-card__tag">02</span>
+            <h3 class="pillar-card__title">Sứ mệnh</h3>
+            <p class="pillar-card__text">
+              Cung cấp sản phẩm chất lượng, giải pháp kỹ thuật hiệu quả và dịch vụ chuyên nghiệp, thúc đẩy ứng dụng công nghệ trong hoạt động của doanh nghiệp và cơ quan, tổ chức.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal reveal-delay-3">
+            <span class="pillar-card__tag">03</span>
+            <h3 class="pillar-card__title">GS · Global Solutions</h3>
+            <p class="pillar-card__text">
+              Kết hợp năng lực thương mại và chuyên môn kỹ thuật, GS cung cấp thiết bị và giải pháp công nghệ đồng bộ, bám sát nhu cầu vận hành thực tế.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3 — LĨNH VỰC HOẠT ĐỘNG & SẢN PHẨM 01–04 (DARK #0B162A)
+         ==================================================================== -->
+    <section
+      id="linh-vuc"
+      class="page-section surface-dark"
+      data-theme="dark"
+      data-section-title="Lĩnh vực hoạt động"
+      aria-labelledby="heading-solutions"
+    >
+      <div class="ambient-stage" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--top-right"></div>
+        <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+          <path d="M-80 680 C 340 420, 620 790, 1080 320 C 1270 130, 1410 100, 1560 70" stroke="#C8A45D" stroke-width="1"/>
+          <path d="M-100 780 C 390 500, 690 850, 1140 390 C 1340 190, 1480 175, 1600 145" stroke="#C8A45D" stroke-width="0.75" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <div class="container-luxury">
+        <div class="section-header-row section-header-row--split reveal">
+          <div>
+            <p class="eyebrow">Lĩnh vực hoạt động &amp; Sản phẩm</p>
+            <h2 id="heading-solutions" class="section-heading">
+              <span class="section-heading__light">Bốn lĩnh vực trọng tâm</span>
+              <span class="section-heading__bold">Thiết bị &amp; Hạ tầng số</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Bốn nhóm sản phẩm và giải pháp kỹ thuật GS trực tiếp tư vấn, cung cấp và triển khai cho cơ quan, đơn vị và doanh nghiệp
+          </p>
+        </div>
+
+        <div class="solutions-grid">
+          <!-- Card 01 -->
+          <article class="solution-card reveal reveal-delay-1" data-solution="01">
+            <div class="solution-card__head">
+              <span class="solution-card__num">01</span>
+              <span class="solution-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                  <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                  <circle cx="12" cy="12" r="2"/>
+                  <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                  <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+                </svg>
+              </span>
+            </div>
+            <span class="solution-card__category">Truyền thông cơ sở</span>
+            <h3 class="solution-card__title">Hệ thống truyền thanh số</h3>
+            <p class="solution-card__desc">
+              Cung cấp, tư vấn và triển khai hệ thống truyền thanh ứng dụng công nghệ số, hỗ trợ quản lý, điều khiển và phát nội dung thông tin đến người dân
+            </p>
+            <button type="button" class="solution-card__action js-open-solution" data-solution-id="01">
+              <span>Chi tiết hạng mục</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="solution-card reveal reveal-delay-2" data-solution="02">
+            <div class="solution-card__head">
+              <span class="solution-card__num">02</span>
+              <span class="solution-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8"/>
+                  <path d="M12 17v4"/>
+                  <path d="M6 8h6"/>
+                  <path d="M6 12h12"/>
+                </svg>
+              </span>
+            </div>
+            <span class="solution-card__category">Hiển thị &amp; Tuyên truyền</span>
+            <h3 class="solution-card__title">Bảng thông tin điện tử</h3>
+            <p class="solution-card__desc">
+              Cung cấp và lắp đặt bảng thông tin điện tử phục vụ truyền tải thông báo, thông tin tuyên truyền và nội dung quản lý tại cơ quan, đơn vị
+            </p>
+            <button type="button" class="solution-card__action js-open-solution" data-solution-id="02">
+              <span>Chi tiết hạng mục</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="solution-card reveal reveal-delay-3" data-solution="03">
+            <div class="solution-card__head">
+              <span class="solution-card__num">03</span>
+              <span class="solution-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+                  <path d="M3 12a9 3 0 0 0 18 0"/>
+                </svg>
+              </span>
+            </div>
+            <span class="solution-card__category">Quản trị nội dung tập trung</span>
+            <h3 class="solution-card__title">Hệ thống Thông tin nguồn</h3>
+            <p class="solution-card__desc">
+              Quản lý, biên tập và phân phối nội dung tập trung, kết nối trực tiếp với hệ thống truyền thanh cơ sở và các nền tảng thông tin liên quan
+            </p>
+            <button type="button" class="solution-card__action js-open-solution" data-solution-id="03">
+              <span>Chi tiết hạng mục</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="solution-card reveal reveal-delay-4" data-solution="04">
+            <div class="solution-card__head">
+              <span class="solution-card__num">04</span>
+              <span class="solution-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                  <line x1="6" y1="6" x2="6.01" y2="6"/>
+                  <line x1="6" y1="18" x2="6.01" y2="18"/>
+                </svg>
+              </span>
+            </div>
+            <span class="solution-card__category">Hạ tầng số &amp; Mạng</span>
+            <h3 class="solution-card__title">Giải pháp viễn thông và CNTT</h3>
+            <p class="solution-card__desc">
+              Tư vấn, thiết kế, cung cấp và triển khai hạ tầng viễn thông, công nghệ thông tin, hệ thống mạng và các giải pháp kỹ thuật theo yêu cầu
+            </p>
+            <button type="button" class="solution-card__action js-open-solution" data-solution-id="04">
+              <span>Chi tiết hạng mục</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </button>
+          </article>
+        </div>
+
+        <div class="reveal">
+          <a href="#dich-vu" class="btn-pill btn-pill--dark">
+            <span>Xem quy trình 6 dịch vụ</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4 — NĂNG LỰC, SỐ LIỆU & 5 GIÁ TRỊ CỐT LÕI (DARK — BLUEMARQ 2-COL GLASS)
+         ==================================================================== -->
+    <section
+      id="gia-tri"
+      class="page-section surface-dark section-divider-top"
+      data-theme="dark"
+      data-section-title="Năng lực &amp; Giá trị"
+      aria-labelledby="heading-values"
+    >
+      <div class="ambient-stage" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--top-right"></div>
+        <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+          <circle cx="1220" cy="210" r="360" stroke="#C8A45D" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="1220" cy="210" r="240" stroke="#C8A45D" stroke-width="0.65" stroke-dasharray="5 9" opacity="0.45"/>
+          <path d="M-80 820 C 300 620, 680 760, 1180 420 C 1360 295, 1460 240, 1580 210" stroke="#C8A45D" stroke-width="0.85" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="container-luxury">
+        <div class="split-luxury">
+          <!-- Left Column: Commitment Statement & Animated Counters -->
+          <div class="reveal">
+            <p class="eyebrow">Năng lực &amp; Giá trị cốt lõi</p>
+            <h2 id="heading-values" class="section-heading">
+              <span class="section-heading__light">Uy tín – Chất lượng</span>
+              <span class="section-heading__bold">Đồng hành bền vững</span>
+            </h2>
+            <p class="section-lead">
+              Nền tảng vận hành từ chữ tín, chuyên môn kỹ thuật và cam kết đồng hành cùng đơn vị trong suốt vòng đời hệ thống
+            </p>
+
+            <!-- Verified GS Capability Counters (count-up on scroll) -->
+            <div class="metrics-grid" aria-label="Năng lực cốt lõi của GS">
+              <div class="metric-box">
+                <div class="metric-box__value" data-count-to="4" data-pad="true">04</div>
+                <div class="metric-box__label">Nhóm sản phẩm &amp; giải pháp công nghệ trọng tâm</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-box__value" data-count-to="6" data-pad="true">06</div>
+                <div class="metric-box__label">Hạng mục dịch vụ kỹ thuật từ khảo sát đến bảo trì</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-box__value" data-count-to="5" data-pad="true">05</div>
+                <div class="metric-box__label">Giá trị cốt lõi dẫn dắt mọi dự án tại GS</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-box__value">T2 – T7</div>
+                <div class="metric-box__label">Tiếp nhận tư vấn và hỗ trợ kỹ thuật trực tiếp</div>
+              </div>
+            </div>
+
+            <a href="#lien-he" class="btn-pill btn-pill--dark">
+              <span>Liên hệ đội ngũ GS</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Right Column: Bluemarq Stacked Glass-Navy Cards -->
+          <div class="glass-stack">
+            <!-- Top Glass Card: 5 Core Values -->
+            <div class="glass-card reveal reveal-delay-1">
+              <div class="glass-card__header">
+                <h3 class="glass-card__title">5 Giá trị cốt lõi của GS</h3>
+                <span class="glass-card__badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                </span>
+              </div>
+
+              <ul class="value-list">
+                <li class="value-row">
+                  <svg class="value-row__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                  <div class="value-row__body">
+                    <span class="value-row__name">Uy tín</span>
+                    <span class="value-row__desc">Đặt chữ tín lên hàng đầu trong mọi hoạt động</span>
+                  </div>
+                </li>
+                <li class="value-row">
+                  <svg class="value-row__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                  <div class="value-row__body">
+                    <span class="value-row__name">Chất lượng</span>
+                    <span class="value-row__desc">Chú trọng chất lượng sản phẩm và hiệu quả triển khai</span>
+                  </div>
+                </li>
+                <li class="value-row">
+                  <svg class="value-row__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                  <div class="value-row__body">
+                    <span class="value-row__name">Chuyên nghiệp</span>
+                    <span class="value-row__desc">Đề cao năng lực chuyên môn và trách nhiệm</span>
+                  </div>
+                </li>
+                <li class="value-row">
+                  <svg class="value-row__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                  <div class="value-row__body">
+                    <span class="value-row__name">Đổi mới</span>
+                    <span class="value-row__desc">Không ngừng cập nhật công nghệ và giải pháp mới</span>
+                  </div>
+                </li>
+                <li class="value-row">
+                  <svg class="value-row__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                  <div class="value-row__body">
+                    <span class="value-row__name">Đồng hành</span>
+                    <span class="value-row__desc">Hướng đến lợi ích lâu dài của khách hàng</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Bottom Glass Card: Corporate Legal Profile & Fast Connect -->
+            <div class="glass-card reveal reveal-delay-2">
+              <div class="glass-card__header">
+                <h3 class="glass-card__title">Thông tin pháp nhân</h3>
+                <span class="glass-card__badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="legal-grid">
+                <div class="legal-item">
+                  <span class="legal-item__label">Tên pháp nhân</span>
+                  <span class="legal-item__val">CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS</span>
+                </div>
+                <div class="legal-item">
+                  <span class="legal-item__label">Mã số thuế</span>
+                  <span class="legal-item__val">4202069548</span>
+                </div>
+                <div class="legal-item">
+                  <span class="legal-item__label">Tên tiếng Anh</span>
+                  <span class="legal-item__val">GS TRADING AND ENGINEERING COMPANY LIMITED</span>
+                </div>
+                <div class="legal-item">
+                  <span class="legal-item__label">Giờ làm việc</span>
+                  <span class="legal-item__val">T2 – T7 · 07:30 – 11:30 &amp; 13:30 – 17:00 (CN nghỉ)</span>
+                </div>
+              </div>
+
+              <div class="legal-actions">
+                <a href="tel:0398716779" class="btn-pill btn-pill--dark">
+                  <span>Hotline 0398 716 779</span>
+                </a>
+                <a href="https://zalo.me/0398716779" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--dark-subtle">
+                  <span>Zalo / WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5 — 6 DỊCH VỤ KỸ THUẬT KHÉP KÍN (LIGHT SURFACE #F6F3EC)
+         ==================================================================== -->
+    <section
+      id="dich-vu"
+      class="page-section surface-light"
+      data-theme="light"
+      data-section-title="Dịch vụ kỹ thuật"
+      aria-labelledby="heading-services"
+    >
+      <div class="container-luxury">
+        <div class="section-header-row section-header-row--split reveal">
+          <div>
+            <p class="eyebrow">Dịch vụ cung cấp</p>
+            <h2 id="heading-services" class="section-heading">
+              <span class="section-heading__light">Quy trình 6 bước</span>
+              <span class="section-heading__bold">Từ khảo sát đến vận hành</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            GS đảm nhận trọn gói từ khảo sát nhu cầu, thiết kế cấu hình, cung cấp thiết bị đến thi công, bảo trì và xử lý sự cố
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-card__top">
+              <span class="service-card__step">01</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-card__title">Tư vấn giải pháp</h3>
+            <p class="service-card__desc">
+              Khảo sát nhu cầu thực tế và đề xuất phương án kỹ thuật phù hợp
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-card__top">
+              <span class="service-card__step">02</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-card__title">Thiết kế hệ thống</h3>
+            <p class="service-card__desc">
+              Xây dựng phương án thiết kế hạ tầng và cấu hình thiết bị chi tiết
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-delay-3">
+            <div class="service-card__top">
+              <span class="service-card__step">03</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-card__title">Cung cấp thiết bị</h3>
+            <p class="service-card__desc">
+              Phân phối thiết bị viễn thông, CNTT và thiết bị kỹ thuật đồng bộ
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-card__top">
+              <span class="service-card__step">04</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-card__title">Thi công và lắp đặt</h3>
+            <p class="service-card__desc">
+              Triển khai, tích hợp và đưa hệ thống vào vận hành ổn định
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-card__top">
+              <span class="service-card__step">05</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                  <path d="M16 16h5v5"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-card__title">Bảo trì và nâng cấp</h3>
+            <p class="service-card__desc">
+              Kiểm tra, bảo dưỡng, sửa chữa và nâng cấp hệ thống định kỳ
+            </p>
+          </article>
+
+          <article class="service-card reveal reveal-delay-3">
+            <div class="service-card__top">
+              <span class="service-card__step">06</span>
+              <span class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-card__title">Hỗ trợ kỹ thuật</h3>
+            <p class="service-card__desc">
+              Hướng dẫn sử dụng và hỗ trợ xử lý sự cố trong quá trình vận hành
+            </p>
+          </article>
+        </div>
+
+        <!-- Executive Consultation Callout Strip -->
+        <div class="consult-strip reveal">
+          <div>
+            <h3 class="consult-strip__title">Đăng ký khảo sát và tư vấn kỹ thuật</h3>
+            <p class="consult-strip__sub">
+              Đội ngũ kỹ sư GS tiếp nhận yêu cầu Thứ 2 – Thứ 7 (07:30 – 11:30 &amp; 13:30 – 17:00) qua Hotline, Zalo/WhatsApp và Email
+            </p>
+          </div>
+          <div class="consult-strip__actions">
+            <a href="tel:0398716779" class="btn-pill btn-pill--dark">
+              <span>Gọi 0398 716 779</span>
+            </a>
+            <a href="mailto:trungnguyen112453@gmail.com?subject=Y%C3%AAu%20c%E1%BA%A7u%20t%C6%B0%20v%E1%BA%A5n%20gi%E1%BA%A3i%20ph%C3%A1p%20k%E1%BB%B9%20thu%E1%BA%ADt%20GS" class="btn-pill btn-pill--dark-subtle">
+              <span>Gửi email yêu cầu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6 — FOOTER DOANH NGHIỆP (DARK #081122 — BLUEMARQ 3-BAND FOOTER)
+         ==================================================================== -->
+    <footer
+      id="lien-he"
+      class="page-section section-footer surface-dark"
+      data-theme="dark"
+      data-section-title="Liên hệ"
+      role="contentinfo"
+    >
+      <div class="ambient-stage" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--top-left"></div>
+        <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+          <path d="M-120 260 C 280 540, 740 160, 1180 520 C 1340 650, 1450 670, 1580 690" stroke="#C8A45D" stroke-width="0.9" opacity="0.5"/>
+          <circle cx="220" cy="210" r="290" stroke="#C8A45D" stroke-width="0.7" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <div class="container-luxury">
+        <!-- Band 1: Centered Brand Statement -->
+        <div class="footer-statement reveal">
+          <div class="brand-logo-frame brand-logo-frame--xl">
+            <img
+              src="./GS-LOGO.avif"
+              alt="Logo Công ty TNHH Thương mại và Kỹ thuật GS"
+              class="brand-logo-img brand-logo-img--gold"
+              width="626"
+              height="470"
+              loading="lazy"
+            />
+          </div>
+          <p class="footer-tagline">Giải pháp công nghệ – Kết nối tương lai</p>
+          <p class="footer-sub-tagline">
+            GS – Global Solutions · Đồng hành công nghệ – Kiến tạo giá trị · Giải pháp toàn diện – Vận hành bền vững
+          </p>
+        </div>
+
+        <!-- Band 2: 4 Official GS Columns -->
+        <div class="footer-columns reveal">
+          <!-- Cột 1 – Thương hiệu GS -->
+          <div>
+            <h3 class="footer-col__heading">Thương hiệu GS</h3>
+            <p class="footer-entity">CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS</p>
+            <p class="footer-meta"><strong>Tên tiếng Anh:</strong> GS TRADING AND ENGINEERING COMPANY LIMITED</p>
+            <p class="footer-meta"><strong>MST:</strong> 4202069548</p>
+            <p class="footer-meta">Giải pháp công nghệ – Kết nối tương lai</p>
+          </div>
+
+          <!-- Cột 2 – Về GS -->
+          <div>
+            <h3 class="footer-col__heading">Về GS</h3>
+            <ul class="footer-links">
+              <li><a href="#gioi-thieu">Giới thiệu công ty</a></li>
+              <li><a href="#gioi-thieu">Tầm nhìn và sứ mệnh</a></li>
+              <li><a href="#gia-tri">Giá trị cốt lõi</a></li>
+              <li><a href="#gia-tri">Năng lực doanh nghiệp</a></li>
+            </ul>
+          </div>
+
+          <!-- Cột 3 – Sản phẩm và dịch vụ -->
+          <div>
+            <h3 class="footer-col__heading">Sản phẩm và dịch vụ</h3>
+            <ul class="footer-links">
+              <li><a href="#linh-vuc" class="js-open-solution" data-solution-id="01">Truyền thanh số</a></li>
+              <li><a href="#linh-vuc" class="js-open-solution" data-solution-id="02">Bảng thông tin điện tử</a></li>
+              <li><a href="#linh-vuc" class="js-open-solution" data-solution-id="03">Hệ thống Thông tin nguồn</a></li>
+              <li><a href="#linh-vuc" class="js-open-solution" data-solution-id="04">Giải pháp viễn thông và CNTT</a></li>
+              <li><a href="#dich-vu">Dịch vụ kỹ thuật</a></li>
+            </ul>
+          </div>
+
+          <!-- Cột 4 – Thông tin liên hệ -->
+          <div>
+            <h3 class="footer-col__heading">Thông tin liên hệ</h3>
+            <ul class="footer-contact-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>42A Lê Thành Phương, Phường Tây Nha Trang, Tỉnh Khánh Hòa</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Hotline / Zalo / WhatsApp: <a href="tel:0398716779">0398 716 779</a></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <a href="mailto:trungnguyen112453@gmail.com">trungnguyen112453@gmail.com</a>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>Thứ 2 – Thứ 7: 07:30 – 11:30 &amp; 13:30 – 17:00 (Chủ nhật nghỉ)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Band 3: Bottom Utility Bar -->
+        <div class="footer-bottom">
+          <div class="footer-socials" aria-label="Kênh kết nối nhanh">
+            <a href="tel:0398716779" class="social-circle" title="Gọi Hotline 0398 716 779" aria-label="Gọi Hotline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </a>
+            <a href="https://zalo.me/0398716779" target="_blank" rel="noopener noreferrer" class="social-circle" title="Zalo 0398 716 779" aria-label="Zalo">Zalo</a>
+            <a href="https://wa.me/84398716779" target="_blank" rel="noopener noreferrer" class="social-circle" title="WhatsApp 0398 716 779" aria-label="WhatsApp">WA</a>
+            <a href="mailto:trungnguyen112453@gmail.com" class="social-circle" title="Email trungnguyen112453@gmail.com" aria-label="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="footer-copyright">
+            &copy; 2026 CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS. Bảo lưu mọi quyền
+          </p>
+
+          <p class="footer-eng-name">GS Trading &amp; Engineering</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       LUXURY SOLUTION DETAIL MODAL (Interactive Detail Drawer for 01–04)
+       ====================================================================== -->
+  <div id="solution-modal" class="luxury-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="luxury-modal__backdrop" data-close-modal></div>
+    <div class="luxury-modal__dialog">
+      <button type="button" class="luxury-modal__close" data-close-modal aria-label="Đóng cửa sổ chi tiết">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <p id="modal-code" class="luxury-modal__code">Lĩnh vực 01</p>
+      <h3 id="modal-title" class="luxury-modal__title">Hệ thống truyền thanh số</h3>
+      <p id="modal-desc" class="luxury-modal__desc"></p>
+      <p class="luxury-modal__list-title">Hạng mục triển khai từ GS</p>
+      <ul id="modal-scope-list" class="luxury-modal__list"></ul>
+      <div class="luxury-modal__footer">
+        <a href="tel:0398716779" class="btn-pill btn-pill--dark">
+          <span>Hotline 0398 716 779</span>
+        </a>
+        <a href="https://zalo.me/0398716779" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--dark-subtle">
+          <span>Nhắn Zalo / WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
