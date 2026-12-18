@@ -578,6 +578,88 @@ html.fp-deck-mode #dich-vu .consult-strip {
 }
 
 /* ==========================================================================
+   HORIZONTAL MOUSE-PARALLAX BACKGROUND SYSTEM (Pure CSS + Vanilla JS)
+   ========================================================================== */
+
+.parallax-parent {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-parent > *:not(.section-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+html.fp-deck-mode .page-section.parallax-parent {
+  position: absolute;
+  overflow-y: auto;
+  overflow-x: clip;
+}
+
+.overlay-menu.parallax-parent {
+  position: fixed;
+  overflow-y: auto;
+}
+
+.section-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  background-color: var(--bg-base, #0B1F3A);
+}
+
+.section-bg::before {
+  content: '';
+  position: absolute;
+  width: 44vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #C6A45A;
+  opacity: 0.5;
+  filter: blur(220px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.section-bg.bg-1::before {
+  right: 0;
+  top: 0;
+  transform: translate(40%, -50%);
+}
+
+.section-bg.bg-2::before {
+  left: 0;
+  top: 0;
+  transform: translate(-45%, -45%);
+}
+
+.section-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0 -30px;
+  z-index: 2;
+  background: url('../assets/images/parallax-curves.svg') no-repeat center center / cover;
+  transform: translate3d(var(--afterX, 0px), 0, 0);
+  will-change: transform;
+  transition: transform 0.15s ease-out;
+  pointer-events: none;
+}
+
+@media (max-width: 1199px) {
+  .parallax-parent {
+    --afterX: 0px;
+  }
+
+  .section-bg::before,
+  .section-bg::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    TYPOGRAPHY SYSTEM (Two-Tier Weight Contrast + Eyebrow Dash)
    ========================================================================== */
 
@@ -3115,6 +3197,15 @@ html.js-motion-ready .section-footer.is-motion-in .footer-columns > div {
 
   .intro-mask {
     display: none !important;
+  }
+
+  .parallax-parent {
+    --afterX: 0px !important;
+  }
+
+  .section-bg::after {
+    transform: translate3d(0, 0, 0) !important;
+    transition: none !important;
   }
 
   .reveal {

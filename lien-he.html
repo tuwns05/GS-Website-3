@@ -97,15 +97,8 @@
   <!-- ======================================================================
        FULL-SCREEN LUXURY MENU OVERLAY
        ====================================================================== -->
-  <nav id="overlay-menu" class="overlay-menu" aria-label="Điều hướng toàn trang" aria-hidden="true">
-    <div class="ambient-stage" aria-hidden="true">
-      <div class="ambient-orb ambient-orb--top-right"></div>
-      <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-        <path d="M-120 760 C 260 440, 620 820, 1080 340 C 1280 130, 1460 110, 1600 80" stroke="#C8A45D" stroke-width="1"/>
-        <path d="M-140 840 C 310 520, 680 860, 1140 410 C 1340 210, 1490 190, 1620 160" stroke="#C8A45D" stroke-width="0.8" opacity="0.6"/>
-        <circle cx="1180" cy="240" r="320" stroke="#C8A45D" stroke-width="0.7" opacity="0.45"/>
-      </svg>
-    </div>
+  <nav id="overlay-menu" class="overlay-menu parallax-parent" aria-label="Điều hướng toàn trang" aria-hidden="true">
+    <div class="section-bg bg-1" aria-hidden="true"></div>
 
     <div class="container-luxury overlay-menu__grid">
       <div class="overlay-menu__brand">
@@ -324,18 +317,12 @@
          ==================================================================== -->
     <footer
       id="lien-he"
-      class="page-section section-footer contact-footer surface-dark"
+      class="page-section section-footer contact-footer surface-dark parallax-parent"
       data-theme="dark"
       data-section-title="Thông tin liên hệ"
       role="contentinfo"
     >
-      <div class="ambient-stage" aria-hidden="true">
-        <div class="ambient-orb ambient-orb--top-left"></div>
-        <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-          <path d="M-120 260 C 280 540, 740 160, 1180 520 C 1340 650, 1450 670, 1580 690" stroke="#C8A45D" stroke-width="0.9" opacity="0.5"/>
-          <circle cx="220" cy="210" r="290" stroke="#C8A45D" stroke-width="0.7" opacity="0.4"/>
-        </svg>
-      </div>
+      <div class="section-bg bg-2" aria-hidden="true"></div>
 
       <div class="container-luxury">
         <div class="footer-statement">
@@ -449,6 +436,7 @@
   </main>
 
   <script src="./js/deck.js" defer></script>
+  <script src="./js/parallax.js" defer></script>
   <script src="./js/contact.js" defer></script>
 </body>
 </html>

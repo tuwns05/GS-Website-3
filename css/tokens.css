@@ -6,6 +6,7 @@
 
 :root {
   /* ---- Core Surface Palette (Dark / Light / Metallic Gold) ---- */
+  --bg-base: #0B1F3A;
   --surface-dark: #0B162A;
   --surface-dark-elevated: #11213D;
   --surface-dark-deep: #081122;

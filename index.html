@@ -129,15 +129,8 @@
   <!-- ======================================================================
        FULL-SCREEN LUXURY MENU OVERLAY (Deep Midnight Navy + Gold Ambient)
        ====================================================================== -->
-  <nav id="overlay-menu" class="overlay-menu parallax-surface" aria-label="Điều hướng toàn trang" aria-hidden="true">
-    <div class="ambient-stage" aria-hidden="true">
-      <div class="ambient-orb ambient-orb--top-right"></div>
-      <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-        <path d="M-120 760 C 260 440, 620 820, 1080 340 C 1280 130, 1460 110, 1600 80" stroke="#C8A45D" stroke-width="1"/>
-        <path d="M-140 840 C 310 520, 680 860, 1140 410 C 1340 210, 1490 190, 1620 160" stroke="#C8A45D" stroke-width="0.8" opacity="0.6"/>
-        <circle cx="1180" cy="240" r="320" stroke="#C8A45D" stroke-width="0.7" opacity="0.45"/>
-      </svg>
-    </div>
+  <nav id="overlay-menu" class="overlay-menu parallax-parent" aria-label="Điều hướng toàn trang" aria-hidden="true">
+    <div class="section-bg bg-1" aria-hidden="true"></div>
 
     <div class="container-luxury overlay-menu__grid">
       <div class="overlay-menu__brand">
@@ -397,18 +390,12 @@
          ==================================================================== -->
     <section
       id="linh-vuc"
-      class="page-section surface-dark"
+      class="page-section surface-dark parallax-parent"
       data-theme="dark"
       data-section-title="Lĩnh vực hoạt động"
       aria-labelledby="heading-solutions"
     >
-      <div class="ambient-stage" aria-hidden="true">
-        <div class="ambient-orb ambient-orb--top-right"></div>
-        <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-          <path d="M-80 680 C 340 420, 620 790, 1080 320 C 1270 130, 1410 100, 1560 70" stroke="#C8A45D" stroke-width="1"/>
-          <path d="M-100 780 C 390 500, 690 850, 1140 390 C 1340 190, 1480 175, 1600 145" stroke="#C8A45D" stroke-width="0.75" opacity="0.55"/>
-        </svg>
-      </div>
+      <div class="section-bg bg-1" aria-hidden="true"></div>
 
       <div class="container-luxury">
         <div class="section-header-row reveal">
@@ -545,19 +532,12 @@
          ==================================================================== -->
     <section
       id="gia-tri"
-      class="page-section surface-dark section-divider-top"
+      class="page-section surface-dark section-divider-top parallax-parent"
       data-theme="dark"
       data-section-title="Năng lực &amp; Giá trị"
       aria-labelledby="heading-values"
     >
-      <div class="ambient-stage" aria-hidden="true">
-        <div class="ambient-orb ambient-orb--top-right"></div>
-        <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-          <circle cx="1220" cy="210" r="360" stroke="#C8A45D" stroke-width="0.8" opacity="0.5"/>
-          <circle cx="1220" cy="210" r="240" stroke="#C8A45D" stroke-width="0.65" stroke-dasharray="5 9" opacity="0.45"/>
-          <path d="M-80 820 C 300 620, 680 760, 1180 420 C 1360 295, 1460 240, 1580 210" stroke="#C8A45D" stroke-width="0.85" opacity="0.6"/>
-        </svg>
-      </div>
+      <div class="section-bg bg-2" aria-hidden="true"></div>
 
       <div class="container-luxury">
         <div class="split-luxury">
@@ -836,18 +816,12 @@
          ==================================================================== -->
     <footer
       id="lien-he"
-      class="page-section section-footer surface-dark"
+      class="page-section section-footer surface-dark parallax-parent"
       data-theme="dark"
       data-section-title="Liên hệ"
       role="contentinfo"
     >
-      <div class="ambient-stage" aria-hidden="true">
-        <div class="ambient-orb ambient-orb--top-left"></div>
-        <svg class="ambient-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-          <path d="M-120 260 C 280 540, 740 160, 1180 520 C 1340 650, 1450 670, 1580 690" stroke="#C8A45D" stroke-width="0.9" opacity="0.5"/>
-          <circle cx="220" cy="210" r="290" stroke="#C8A45D" stroke-width="0.7" opacity="0.4"/>
-        </svg>
-      </div>
+      <div class="section-bg bg-1" aria-hidden="true"></div>
 
       <div class="container-luxury">
         <!-- Band 1: Centered Brand Statement -->
@@ -992,5 +966,6 @@
   </div>
 
   <script src="./js/main.js" defer></script>
+  <script src="./js/parallax.js" defer></script>
 </body>
 </html>
