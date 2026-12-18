@@ -9,10 +9,14 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DESKTOP_BREAKPOINT = 1024;
-  const TRANSITION_MS = 950;
+  const TRANSITION_MS = 1000;
 
   const html = document.documentElement;
   const body = document.body;
+
+  if (!prefersReducedMotion) {
+    html.classList.add('js-motion-ready');
+  }
   const header = document.getElementById('site-header');
   const menuToggle = document.getElementById('menu-toggle');
   const menuToggleLabel = document.getElementById('menu-toggle-label');
@@ -315,50 +319,45 @@
   startSlideRotation();
 
   /* ========================================================================
-     3. GPU REVEAL ANIMATIONS & CAPABILITY COUNT-UP METRICS
+     3. GPU SECTION TEXT CHOREOGRAPHY
      ======================================================================== */
-  const animateCounter = (el) => {
-    if (el.dataset.counted === 'true') return;
-    el.dataset.counted = 'true';
-
-    const target = Number(el.dataset.countTo || 0);
-    const pad = el.dataset.pad === 'true';
-    if (prefersReducedMotion) {
-      el.textContent = pad && target < 10 ? `0${target}` : String(target);
-      return;
-    }
-
-    const duration = 900;
-    const startTime = performance.now();
-
-    const step = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(eased * target);
-      el.textContent = pad && current < 10 ? `0${current}` : String(current);
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      }
-    };
-    window.requestAnimationFrame(step);
+  const resetSectionMotion = (sectionEl) => {
+    if (!sectionEl || prefersReducedMotion) return;
+    sectionEl.classList.remove('is-motion-in', 'dir-down', 'dir-up');
+    sectionEl.querySelectorAll('.reveal').forEach((el) => {
+      el.classList.remove('is-visible');
+    });
   };
 
-  const triggerSectionAnimations = (sectionEl) => {
+  const prepareSectionMotion = (sectionEl, direction = 'down') => {
+    if (!sectionEl || prefersReducedMotion) return;
+    sectionEl.classList.remove('is-motion-in', 'dir-down', 'dir-up');
+    sectionEl.classList.add(direction === 'up' ? 'dir-up' : 'dir-down');
+    sectionEl.querySelectorAll('.reveal').forEach((el) => {
+      el.classList.remove('is-visible');
+    });
+  };
+
+  const triggerSectionAnimations = (sectionEl, direction = 'down') => {
     if (!sectionEl) return;
+    if (!sectionEl.classList.contains('dir-down') && !sectionEl.classList.contains('dir-up')) {
+      sectionEl.classList.add(direction === 'up' ? 'dir-up' : 'dir-down');
+    }
+    void sectionEl.offsetHeight;
+    sectionEl.classList.add('is-motion-in');
     sectionEl.querySelectorAll('.reveal').forEach((el) => {
       el.classList.add('is-visible');
-    });
-    sectionEl.querySelectorAll('[data-count-to]').forEach((el) => {
-      animateCounter(el);
     });
   };
 
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
   if (prefersReducedMotion) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
+    sections.forEach((sec) => sec.classList.add('is-motion-in'));
   } else {
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
+        if (isDeckMode()) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
@@ -369,22 +368,19 @@
       { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
-  }
 
-  const counterEls = Array.from(document.querySelectorAll('[data-count-to]'));
-  if (counterEls.length) {
-    const counterObserver = new IntersectionObserver(
-      (entries, obs) => {
+    const sectionMotionObserver = new IntersectionObserver(
+      (entries) => {
+        if (isDeckMode()) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            obs.unobserve(entry.target);
+            triggerSectionAnimations(entry.target, 'down');
           }
         });
       },
-      { threshold: 0.45 }
+      { threshold: 0.02, rootMargin: '60px 0px 60px 0px' }
     );
-    counterEls.forEach((el) => counterObserver.observe(el));
+    sections.forEach((sec) => sectionMotionObserver.observe(sec));
   }
 
   /* ========================================================================
@@ -463,10 +459,14 @@
       });
       const currentEl = sections[activeIndex];
       syncActiveSection(currentEl);
-      triggerSectionAnimations(currentEl);
+      prepareSectionMotion(currentEl, 'down');
+      triggerSectionAnimations(currentEl, 'down');
       header.classList.remove('is-hidden');
     } else {
-      sections.forEach((sec) => clearDeckClasses(sec));
+      sections.forEach((sec) => {
+        clearDeckClasses(sec);
+        triggerSectionAnimations(sec, 'down');
+      });
       header.classList.remove('is-hidden');
     }
   };
@@ -507,6 +507,7 @@
     // 2. Position incoming section off-screen (below for down, above for up) with 0s transition
     targetEl.scrollTop = 0;
     clearDeckClasses(targetEl);
+    prepareSectionMotion(targetEl, direction);
     targetEl.classList.add(direction === 'down' ? 'is-prep-down' : 'is-prep-up');
 
     // 3. Force layout reflow so browser commits starting ±100% position before gliding
@@ -516,7 +517,7 @@
     targetEl.classList.remove('is-prep-down', 'is-prep-up');
     targetEl.classList.add('is-active', 'is-entering');
 
-    // 5. Sync header theme, URL hash, rail & scroll orb immediately
+    // 5. Sync header theme, URL hash & scroll orb immediately
     syncActiveSection(targetEl);
 
     if (heroVideo && !prefersReducedMotion) {
@@ -535,17 +536,18 @@
       header.classList.add('is-hidden');
     }
 
-    // 6. Trigger section entrance animations slightly into the curtain glide
+    // 6. Trigger MotionSites masked line pull-up & staggered card wave 100ms into curtain glide (Bluemarq onLeave + 100ms cadence)
     if (revealTimer) window.clearTimeout(revealTimer);
     revealTimer = window.setTimeout(() => {
-      triggerSectionAnimations(targetEl);
-    }, 140);
+      triggerSectionAnimations(targetEl, direction);
+    }, 100);
 
-    // 7. Settle layers cleanly when curtain completes
+    // 7. Settle layers cleanly and reset off-screen leaving section so choreography replays on revisit
     if (transitionTimer) window.clearTimeout(transitionTimer);
     transitionTimer = window.setTimeout(() => {
       if (currentEl && currentEl !== targetEl) {
         clearDeckClasses(currentEl);
+        resetSectionMotion(currentEl);
       }
       targetEl.classList.remove('is-entering');
       activeIndex = targetIndex;
@@ -575,10 +577,13 @@
 
       const activeEl = sections[activeIndex];
       if (activeEl) {
-        const canScrollDown = activeEl.scrollTop + activeEl.clientHeight < activeEl.scrollHeight - 2;
-        const canScrollUp = activeEl.scrollTop > 2;
-        if ((event.deltaY > 0 && canScrollDown) || (event.deltaY < 0 && canScrollUp)) {
-          return; // Allow natural internal scrolling inside taller laptop sections
+        const hasRealOverflow = activeEl.scrollHeight - activeEl.clientHeight > 20;
+        if (hasRealOverflow) {
+          const canScrollDown = activeEl.scrollTop + activeEl.clientHeight < activeEl.scrollHeight - 6;
+          const canScrollUp = activeEl.scrollTop > 6;
+          if ((event.deltaY > 0 && canScrollDown) || (event.deltaY < 0 && canScrollUp)) {
+            return; // Allow internal scrolling only when section genuinely overflows by >20px
+          }
         }
       }
 
@@ -627,12 +632,12 @@
 
     if (event.key === 'ArrowDown' || event.key === 'PageDown') {
       const activeEl = sections[activeIndex];
-      if (activeEl && activeEl.scrollTop + activeEl.clientHeight < activeEl.scrollHeight - 2) return;
+      if (activeEl && activeEl.scrollHeight - activeEl.clientHeight > 20 && activeEl.scrollTop + activeEl.clientHeight < activeEl.scrollHeight - 6) return;
       event.preventDefault();
       goToSection(activeIndex + 1, 'down');
     } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
       const activeEl = sections[activeIndex];
-      if (activeEl && activeEl.scrollTop > 2) return;
+      if (activeEl && activeEl.scrollHeight - activeEl.clientHeight > 20 && activeEl.scrollTop > 6) return;
       event.preventDefault();
       goToSection(activeIndex - 1, 'up');
     } else if (event.key === 'Home') {
@@ -672,6 +677,9 @@
   const navigateToId = (targetId) => {
     const idx = sections.findIndex((sec) => sec.id === targetId);
     if (idx !== -1) {
+      if (!isDeckMode()) {
+        triggerSectionAnimations(sections[idx], 'down');
+      }
       goToSection(idx);
       return true;
     }

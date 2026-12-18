@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cảnh quan đô thị ven biển và hạ tầng kỹ thuật hiện đại tại Nha Trang, Khánh Hòa">
+  <defs>
+    <!-- Twilight sapphire-navy sky -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#0B162A"/>
+      <stop offset="32%" stop-color="#132645"/>
+      <stop offset="68%" stop-color="#1E3F6B"/>
+      <stop offset="100%" stop-color="#356190"/>
+    </linearGradient>
+
+    <!-- Warm coastal horizon glow -->
+    <radialGradient id="horizonGlow" cx="72%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#E7C98A" stop-opacity="0.42"/>
+      <stop offset="40%" stop-color="#C8A45D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B162A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Sunlit glass facade -->
+    <linearGradient id="towerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EED7A5"/>
+      <stop offset="35%" stop-color="#C8A45D"/>
+      <stop offset="75%" stop-color="#7B6B56"/>
+      <stop offset="100%" stop-color="#223654"/>
+    </linearGradient>
+
+    <!-- Deep architectural glass -->
+    <linearGradient id="towerGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A74A3"/>
+      <stop offset="50%" stop-color="#1F3B61"/>
+      <stop offset="100%" stop-color="#0D1B32"/>
+    </linearGradient>
+
+    <!-- Distant steel/slate silhouettes -->
+    <linearGradient id="farTower" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#284A73" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0E1C34" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- Coastal water reflection -->
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#173357"/>
+      <stop offset="45%" stop-color="#0E203B"/>
+      <stop offset="100%" stop-color="#081122"/>
+    </linearGradient>
+
+    <!-- Smooth blend into left Deep Midnight Navy column -->
+    <linearGradient id="leftFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B162A" stop-opacity="1"/>
+      <stop offset="18%" stop-color="#0B162A" stop-opacity="0.92"/>
+      <stop offset="40%" stop-color="#0B162A" stop-opacity="0.45"/>
+      <stop offset="68%" stop-color="#0B162A" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B162A" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Window grid pattern -->
+    <pattern id="winGrid" width="14" height="18" patternUnits="userSpaceOnUse">
+      <rect width="14" height="18" fill="none"/>
+      <rect x="3" y="4" width="8" height="10" rx="0.5" fill="#DCE9F7" fill-opacity="0.22"/>
+    </pattern>
+
+    <pattern id="warmWinGrid" width="14" height="18" patternUnits="userSpaceOnUse">
+      <rect x="3" y="4" width="8" height="10" rx="0.5" fill="#FFF3D1" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Sky & Horizon -->
+  <rect width="1280" height="900" fill="url(#skyGrad)"/>
+  <rect width="1280" height="900" fill="url(#horizonGlow)"/>
+
+  <!-- Soft atmospheric cloud bands -->
+  <ellipse cx="920" cy="210" rx="340" ry="38" fill="#89B0D9" opacity="0.09"/>
+  <ellipse cx="640" cy="290" rx="280" ry="26" fill="#DFC07D" opacity="0.08"/>
+  <ellipse cx="1090" cy="360" rx="260" ry="32" fill="#A5C7E8" opacity="0.08"/>
+
+  <!-- Subtle distant coastal mountains (Nha Trang bay silhouette) -->
+  <path d="M0 645 Q 240 595, 480 632 T 940 618 Q 1120 605, 1280 638 L 1280 710 L 0 710 Z" fill="#132949" opacity="0.72"/>
+
+  <!-- Far background skyline towers -->
+  <g opacity="0.72">
+    <rect x="260" y="410" width="76" height="295" fill="url(#farTower)"/>
+    <rect x="260" y="410" width="76" height="295" fill="url(#winGrid)" opacity="0.55"/>
+
+    <rect x="360" y="340" width="94" height="365" fill="url(#farTower)"/>
+    <rect x="360" y="340" width="94" height="365" fill="url(#winGrid)" opacity="0.6"/>
+
+    <rect x="485" y="455" width="84" height="250" fill="url(#farTower)"/>
+    <rect x="485" y="455" width="84" height="250" fill="url(#winGrid)" opacity="0.5"/>
+
+    <rect x="985" y="380" width="82" height="325" fill="url(#farTower)"/>
+    <rect x="985" y="380" width="82" height="325" fill="url(#winGrid)" opacity="0.65"/>
+
+    <rect x="1095" y="428" width="96" height="277" fill="url(#farTower)"/>
+    <rect x="1095" y="428" width="96" height="277" fill="url(#winGrid)" opacity="0.6"/>
+
+    <rect x="1208" y="468" width="72" height="237" fill="url(#farTower)"/>
+  </g>
+
+  <!-- Midground corporate towers -->
+  <g>
+    <rect x="425" y="395" width="92" height="312" fill="url(#towerGlass)"/>
+    <rect x="425" y="395" width="92" height="312" fill="url(#winGrid)" opacity="0.75"/>
+    <rect x="425" y="395" width="92" height="4" fill="#C8A45D" opacity="0.7"/>
+
+    <rect x="545" y="305" width="102" height="402" fill="url(#towerGlass)"/>
+    <rect x="545" y="305" width="102" height="402" fill="url(#winGrid)" opacity="0.8"/>
+    <line x1="596" y1="255" x2="596" y2="305" stroke="#9FC1E3" stroke-width="2.5"/>
+
+    <rect x="905" y="335" width="96" height="372" fill="url(#towerGlass)"/>
+    <rect x="905" y="335" width="96" height="372" fill="url(#warmWinGrid)" opacity="0.75"/>
+    <rect x="905" y="335" width="96" height="5" fill="#DFC07D" opacity="0.85"/>
+  </g>
+
+  <!-- Focal Hero Architectural Landmark Tower + Telecom Spire -->
+  <g>
+    <!-- Podium base -->
+    <rect x="654" y="620" width="246" height="88" rx="4" fill="#172D4F"/>
+    <rect x="668" y="636" width="218" height="52" fill="url(#warmWinGrid)" opacity="0.55"/>
+
+    <!-- Main sunlit facade -->
+    <rect x="688" y="232" width="112" height="476" fill="url(#towerGold)"/>
+    <rect x="694" y="248" width="100" height="432" fill="url(#warmWinGrid)" opacity="0.85"/>
+    <!-- Right shaded side facet -->
+    <rect x="800" y="252" width="58" height="456" fill="url(#towerGlass)"/>
+    <rect x="804" y="266" width="50" height="414" fill="url(#winGrid)" opacity="0.7"/>
+
+    <!-- Crown architectural colonnade & cupola -->
+    <rect x="682" y="214" width="182" height="22" rx="2" fill="#E9D2A0"/>
+    <rect x="708" y="176" width="108" height="38" fill="#D5B472"/>
+    <rect x="720" y="184" width="84" height="22" fill="#1D365A" opacity="0.75"/>
+    <path d="M726 176 Q 762 128, 798 176 Z" fill="#C8A45D"/>
+    <!-- Spire & signal beacon -->
+    <line x1="762" y1="88" x2="762" y2="146" stroke="#F4DFB0" stroke-width="3"/>
+    <circle cx="762" cy="86" r="4.5" fill="#FFF2CE"/>
+    <circle cx="762" cy="86" r="14" fill="#DFC07D" opacity="0.32"/>
+    <circle cx="762" cy="86" r="28" fill="none" stroke="#DFC07D" stroke-width="1" opacity="0.35"/>
+    <circle cx="762" cy="86" r="46" fill="none" stroke="#DFC07D" stroke-width="0.9" opacity="0.2"/>
+  </g>
+
+  <!-- Waterfront promenade greenery & warm promenade lights -->
+  <rect x="0" y="700" width="1280" height="12" fill="#0F203A"/>
+  <path d="M410 704 Q 470 676, 535 704 Q 600 678, 670 704 Q 775 674, 875 704 Q 950 676, 1020 704 Q 1120 678, 1280 704 L 1280 714 L 410 714 Z" fill="#153543"/>
+  <g fill="#F4CF84" opacity="0.88">
+    <circle cx="515" cy="702" r="2.2"/><circle cx="585" cy="702" r="2.2"/>
+    <circle cx="655" cy="702" r="2.4"/><circle cx="725" cy="702" r="2.6"/>
+    <circle cx="795" cy="702" r="2.6"/><circle cx="865" cy="702" r="2.4"/>
+    <circle cx="945" cy="702" r="2.2"/><circle cx="1025" cy="702" r="2.2"/>
+  </g>
+
+  <!-- Waterfront Bay & Reflections -->
+  <rect x="0" y="712" width="1280" height="188" fill="url(#waterGrad)"/>
+  <g opacity="0.36">
+    <rect x="694" y="720" width="100" height="150" fill="url(#towerGold)"/>
+    <rect x="550" y="720" width="90" height="110" fill="#2A4D78"/>
+    <rect x="910" y="720" width="88" height="125" fill="#7D6B4E"/>
+  </g>
+  <!-- Water ripples -->
+  <g stroke="#8BB5DF" stroke-opacity="0.16" stroke-width="1.2">
+    <line x1="460" y1="734" x2="1140" y2="734"/>
+    <line x1="520" y1="758" x2="1080" y2="758"/>
+    <line x1="440" y1="786" x2="1220" y2="786"/>
+    <line x1="590" y1="818" x2="1040" y2="818"/>
+    <line x1="490" y1="854" x2="1160" y2="854"/>
+  </g>
+
+  <!-- Architectural signal lines subtly tying GS engineering theme -->
+  <g stroke="#C8A45D" stroke-opacity="0.12" fill="none" stroke-width="1">
+    <circle cx="762" cy="86" r="140"/>
+    <circle cx="762" cy="86" r="230"/>
+  </g>
+
+  <!-- Smooth left fade blending into #0B162A form panel -->
+  <rect width="1280" height="900" fill="url(#leftFade)"/>
+</svg>

@@ -53,23 +53,23 @@
   --font-display: 'Be Vietnam Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* ---- Fluid Typography Scale ---- */
-  --fs-eyebrow: clamp(0.75rem, 0.8vw, 0.875rem);
-  --fs-hero: clamp(2.1rem, 3.85vw, 4.15rem);
-  --fs-heading-light: clamp(1.35rem, 1.85vw, 2.15rem);
-  --fs-heading-bold: clamp(1.95rem, 2.75vw, 3.2rem);
-  --fs-card-title: clamp(1.15rem, 1.35vw, 1.55rem);
-  --fs-lead: clamp(1rem, 1.12vw, 1.2rem);
-  --fs-body: clamp(0.9375rem, 0.98vw, 1.05rem);
-  --fs-small: clamp(0.8125rem, 0.86vw, 0.9rem);
+  /* ---- Fluid Typography Scale (Enlarged for effortless desktop & mobile legibility) ---- */
+  --fs-eyebrow: clamp(0.82rem, 0.88vw, 0.96rem);
+  --fs-hero: clamp(2.25rem, 4vw, 4.5rem);
+  --fs-heading-light: clamp(1.38rem, 1.9vw, 2.3rem);
+  --fs-heading-bold: clamp(2.05rem, 2.95vw, 3.5rem);
+  --fs-card-title: clamp(1.22rem, 1.42vw, 1.65rem);
+  --fs-lead: clamp(1.06rem, 1.18vw, 1.32rem);
+  --fs-body: clamp(0.98rem, 1.06vw, 1.16rem);
+  --fs-small: clamp(0.9rem, 0.96vw, 1.05rem);
   --fs-stat: clamp(2.15rem, 3.1vw, 3.4rem);
-  --fs-overlay-link: clamp(1.35rem, 1.75vw, 2rem);
+  --fs-overlay-link: clamp(1.4rem, 1.85vw, 2.1rem);
 
-  /* ---- Layout & Spacing ---- */
-  --container-max: 1480px;
-  --container-pad-x: clamp(1.25rem, 5.8vw, 6.25rem);
-  --section-pad-y: clamp(4.75rem, 7.5vh, 6.75rem);
-  --header-height: 82px;
+  /* ---- Layout & Spacing (Generous wide-monitor canvas) ---- */
+  --container-max: 1720px;
+  --container-pad-x: clamp(1.25rem, 5vw, 5.5rem);
+  --section-pad-y: clamp(4.5rem, 7vh, 6.25rem);
+  --header-height: 76px;
 
   /* ---- Radii ---- */
   --radius-sm: 0.625rem;
