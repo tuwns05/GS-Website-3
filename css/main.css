@@ -2058,7 +2058,7 @@ body.is-light-section .scroll-orb-btn {
 .solution-card {
   position: relative;
   background-color: #11213D;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-card-lg);
   padding: clamp(1.5rem, 1.9vw, 2rem);
   display: flex;
@@ -2093,27 +2093,27 @@ body.is-light-section .scroll-orb-btn {
 .solution-card__num {
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.16em;
-  color: var(--text-on-dark-muted);
+  color: #EAD29F;
   transition: color var(--duration-med) var(--ease-luxury);
 }
 
 .solution-card:hover .solution-card__num {
-  color: var(--text-on-light-muted);
+  color: #8A6A2B;
 }
 
 .solution-card__icon {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  border: 1px solid rgba(200, 164, 93, 0.72);
+  border: 1px solid rgba(223, 192, 125, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-gold);
-  background-color: rgba(200, 164, 93, 0.06);
+  color: #DFC07D;
+  background-color: rgba(200, 164, 93, 0.12);
   transition:
     background-color var(--duration-med) var(--ease-luxury),
     border-color var(--duration-med) var(--ease-luxury),
@@ -2130,10 +2130,10 @@ body.is-light-section .scroll-orb-btn {
 .solution-card__category {
   font-family: var(--font-display);
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-on-dark-muted);
+  color: #CBD5E1;
   margin-bottom: 0.5rem;
   position: relative;
   z-index: 1;
@@ -2141,7 +2141,7 @@ body.is-light-section .scroll-orb-btn {
 }
 
 .solution-card:hover .solution-card__category {
-  color: var(--accent-gold);
+  color: #8A6A2B;
 }
 
 .solution-card__title {
@@ -2150,7 +2150,8 @@ body.is-light-section .scroll-orb-btn {
   font-weight: 600;
   line-height: 1.32;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  text-wrap: balance;
+  color: #DFC07D;
   margin-bottom: 1rem;
   position: relative;
   z-index: 1;
@@ -2163,8 +2164,9 @@ body.is-light-section .scroll-orb-btn {
 
 .solution-card__desc {
   font-size: var(--fs-body);
-  color: var(--text-on-dark-secondary);
+  color: #E2E8F0;
   line-height: 1.68;
+  text-wrap: pretty;
   margin-bottom: 1.6rem;
   position: relative;
   z-index: 1;
@@ -2173,7 +2175,7 @@ body.is-light-section .scroll-orb-btn {
 }
 
 .solution-card:hover .solution-card__desc {
-  color: var(--text-on-light-secondary);
+  color: #334155;
 }
 
 .solution-card__action {
@@ -2187,9 +2189,9 @@ body.is-light-section .scroll-orb-btn {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-gold-soft);
+  color: #F3E2BA;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   transition:
     color var(--duration-fast) var(--ease-luxury),
     border-color var(--duration-fast) var(--ease-luxury);
@@ -3172,21 +3174,21 @@ html.js-motion-ready .page-section.is-motion-in .service-card:hover {
 
   .solution-card:hover {
     background-color: #11213D;
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.16);
     box-shadow: none;
   }
-  .solution-card:hover .solution-card__num,
-  .solution-card:hover .solution-card__category { color: var(--text-on-dark-muted); }
+  .solution-card:hover .solution-card__num { color: #EAD29F; }
+  .solution-card:hover .solution-card__category { color: #CBD5E1; }
   .solution-card:hover .solution-card__icon {
-    background-color: rgba(200, 164, 93, 0.06);
-    border-color: rgba(200, 164, 93, 0.72);
-    color: var(--accent-gold);
+    background-color: rgba(200, 164, 93, 0.12);
+    border-color: rgba(223, 192, 125, 0.78);
+    color: #DFC07D;
   }
-  .solution-card:hover .solution-card__title { color: var(--accent-gold); }
-  .solution-card:hover .solution-card__desc { color: var(--text-on-dark-secondary); }
+  .solution-card:hover .solution-card__title { color: #DFC07D; }
+  .solution-card:hover .solution-card__desc { color: #E2E8F0; }
   .solution-card:hover .solution-card__action {
-    color: var(--accent-gold-soft);
-    border-top-color: rgba(255, 255, 255, 0.1);
+    color: #F3E2BA;
+    border-top-color: rgba(255, 255, 255, 0.16);
   }
 
   .service-card:hover {
