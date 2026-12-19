@@ -5,6 +5,7 @@
   "description": "Luxury Corporate Website for CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS",
   "scripts": {
     "dev": "npx serve -l 4173 .",
-    "start": "npx serve -l 4173 ."
+    "start": "npx serve -l 4173 .",
+    "build": "node scripts/build.mjs"
   }
 }

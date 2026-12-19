@@ -254,7 +254,7 @@
           </svg>
         </div>
 
-        <!-- Video Intro từ thư mục gốc dự án: ./GS-INTRO.mp4 -->
+        <!-- Video Trailer từ thư mục gốc dự án: ./Video-Trailer.mp4 -->
         <video
           id="hero-video"
           class="hero-video"
@@ -264,7 +264,7 @@
           playsinline
           preload="metadata"
         >
-          <source src="./GS-INTRO.mp4" type="video/mp4" />
+          <source src="./Video-Trailer.mp4" type="video/mp4" />
         </video>
 
         <div class="hero-center-monogram">
@@ -298,8 +298,12 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#gioi-thieu" class="btn-pill btn-pill--hero-bluemarq">
-            <span>Khám phá câu chuyện GS</span>
+          <a href="#gioi-thieu" class="hero-scroll-cue">
+            <span class="hero-scroll-cue__label">Lướt xuống để khám phá thêm GS</span>
+            <svg class="hero-scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"/>
+              <path d="m19 12-7 7-7-7"/>
+            </svg>
           </a>
         </div>
       </div>
@@ -310,11 +314,12 @@
          ==================================================================== -->
     <section
       id="gioi-thieu"
-      class="page-section section-about surface-light"
+      class="page-section section-about surface-light parallax-parent"
       data-theme="light"
       data-section-title="Giới thiệu"
       aria-labelledby="heading-about"
     >
+      <div class="section-bg bg-2" aria-hidden="true"></div>
       <div class="container-luxury">
         <div class="about-top reveal">
           <p class="eyebrow eyebrow--center">Về chúng tôi</p>
@@ -340,14 +345,14 @@
       </div>
 
       <!-- Panoramic Horizon + Subtle Architectural Watermark -->
-      <!-- Ảnh minh họa hạ tầng kỹ thuật đồng bộ: ./assets/images/gioithieu.png -->
+      <!-- Ảnh minh họa hạ tầng kỹ thuật đồng bộ: ./assets/images/gioithieu.webp -->
       <div class="about-panorama-stage" aria-hidden="true">
         <div class="about-watermark">
           <span class="about-watermark__main">GS</span>
           <span class="about-watermark__sub">Global Solutions</span>
         </div>
         <img
-          src="./assets/images/gioithieu.png"
+          src="./assets/images/gioithieu.webp"
           alt=""
           class="about-panorama-img"
           loading="lazy"
@@ -545,11 +550,11 @@
           <div class="reveal">
             <p class="eyebrow">Năng lực &amp; Giá trị</p>
             <h2 id="heading-values" class="section-heading">
-              <span class="section-heading__light"><span class="line-mask"><span class="line-mask__inner">Uy tín – Chất lượng</span></span></span>
-              <span class="section-heading__bold"><span class="line-mask"><span class="line-mask__inner">Đồng hành bền vững</span></span></span>
+              <span class="section-heading__light"><span class="line-mask"><span class="line-mask__inner"><span class="nowrap">Uy&nbsp;tín</span> – <span class="nowrap">Chất&nbsp;lượng</span></span></span></span>
+              <span class="section-heading__bold"><span class="line-mask"><span class="line-mask__inner"><span class="nowrap">Đồng&nbsp;hành</span> <span class="nowrap">bền&nbsp;vững</span></span></span></span>
             </h2>
             <p class="section-lead">
-              Mọi công trình và gói thiết bị tại GS đều bám sát tiêu chuẩn kỹ thuật, tiến độ bàn giao và trách nhiệm bảo hành lâu dài cho đơn vị vận hành.
+              Mọi công&nbsp;trình và gói thiết&nbsp;bị tại&nbsp;GS đều bám&nbsp;sát tiêu&nbsp;chuẩn kỹ&nbsp;thuật, tiến&nbsp;độ bàn&nbsp;giao và trách&nbsp;nhiệm bảo&nbsp;hành lâu&nbsp;dài cho đơn&nbsp;vị vận&nbsp;hành.
             </p>
 
             <div class="split-cta">
@@ -582,7 +587,7 @@
                   </svg>
                   <div class="value-row__body">
                     <span class="value-row__name">Uy tín</span>
-                    <span class="value-row__desc">Đặt chữ tín lên hàng đầu trong mọi hoạt động</span>
+                    <span class="value-row__desc">Đặt chữ&nbsp;tín lên hàng&nbsp;đầu trong mọi hoạt&nbsp;động</span>
                   </div>
                 </li>
                 <li class="value-row">
@@ -591,7 +596,7 @@
                   </svg>
                   <div class="value-row__body">
                     <span class="value-row__name">Chất lượng</span>
-                    <span class="value-row__desc">Chú trọng chất lượng sản phẩm và hiệu quả triển khai</span>
+                    <span class="value-row__desc">Chú&nbsp;trọng chất&nbsp;lượng sản&nbsp;phẩm và hiệu&nbsp;quả triển&nbsp;khai</span>
                   </div>
                 </li>
                 <li class="value-row">
@@ -600,7 +605,7 @@
                   </svg>
                   <div class="value-row__body">
                     <span class="value-row__name">Chuyên nghiệp</span>
-                    <span class="value-row__desc">Đề cao năng lực chuyên môn và trách nhiệm</span>
+                    <span class="value-row__desc">Đề&nbsp;cao năng&nbsp;lực chuyên&nbsp;môn và trách&nbsp;nhiệm</span>
                   </div>
                 </li>
                 <li class="value-row">
@@ -609,7 +614,7 @@
                   </svg>
                   <div class="value-row__body">
                     <span class="value-row__name">Đổi mới</span>
-                    <span class="value-row__desc">Không ngừng cập nhật công nghệ và giải pháp mới</span>
+                    <span class="value-row__desc">Không&nbsp;ngừng cập&nbsp;nhật công&nbsp;nghệ và giải&nbsp;pháp mới</span>
                   </div>
                 </li>
                 <li class="value-row">
@@ -618,7 +623,7 @@
                   </svg>
                   <div class="value-row__body">
                     <span class="value-row__name">Đồng hành</span>
-                    <span class="value-row__desc">Hướng đến lợi ích lâu dài của khách hàng</span>
+                    <span class="value-row__desc">Hướng&nbsp;đến lợi&nbsp;ích lâu&nbsp;dài của khách&nbsp;hàng</span>
                   </div>
                 </li>
               </ul>
@@ -639,7 +644,7 @@
               <div class="legal-grid">
                 <div class="legal-item">
                   <span class="legal-item__label">Tên pháp nhân</span>
-                  <span class="legal-item__val">CÔNG TY TNHH THƯƠNG MẠI VÀ KỸ THUẬT GS</span>
+                  <span class="legal-item__val">CÔNG&nbsp;TY&nbsp;TNHH THƯƠNG&nbsp;MẠI VÀ <span class="nowrap">KỸ&nbsp;THUẬT&nbsp;GS</span></span>
                 </div>
                 <div class="legal-item">
                   <span class="legal-item__label">Mã số thuế</span>
@@ -647,11 +652,11 @@
                 </div>
                 <div class="legal-item">
                   <span class="legal-item__label">Tên tiếng Anh</span>
-                  <span class="legal-item__val">GS TRADING AND ENGINEERING COMPANY LIMITED</span>
+                  <span class="legal-item__val">GS&nbsp;TRADING AND&nbsp;ENGINEERING <span class="nowrap">COMPANY&nbsp;LIMITED</span></span>
                 </div>
                 <div class="legal-item">
                   <span class="legal-item__label">Giờ làm việc</span>
-                  <span class="legal-item__val">T2 – T7 · 07:30 – 11:30 &amp; 13:30 – 17:00 (CN nghỉ)</span>
+                  <span class="legal-item__val"><span class="nowrap">T2 – T7</span> · <span class="nowrap">07:30 – 11:30</span> &amp; <span class="nowrap">13:30 – 17:00</span> <span class="nowrap">(CN&nbsp;nghỉ)</span></span>
                 </div>
               </div>
 
@@ -674,11 +679,12 @@
          ==================================================================== -->
     <section
       id="dich-vu"
-      class="page-section surface-light"
+      class="page-section surface-light parallax-parent"
       data-theme="light"
       data-section-title="Dịch vụ kỹ thuật"
       aria-labelledby="heading-services"
     >
+      <div class="section-bg bg-1" aria-hidden="true"></div>
       <div class="container-luxury">
         <div class="section-header-row reveal">
           <p class="eyebrow">Dịch vụ kỹ thuật</p>
